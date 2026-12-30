@@ -1,1 +1,115 @@
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCP-cO81iLcF_tse25di-99PBZTAkX1OGc",
+  authDomain: "javau-loco-farm-tracker.firebaseapp.com",
+  databaseURL: "https://javau-loco-farm-tracker-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "javau-loco-farm-tracker",
+  storageBucket: "javau-loco-farm-tracker.firebasestorage.app",
+  messagingSenderId: "871392799990",
+  appId: "1:871392799990:web:516ebd45f1af120432d0d7",
+  measurementId: "G-010NE6GHSP"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.database();
+const $ = id => document.getElementById(id);
+
+let jobs = [];
+
+function esc(v) {
+  return String(v ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+function badge(s) {
+  let c = s === "เสร็จสิ้น" ? "done"
+    : s === "พักชั่วคราว" ? "pause"
+    : s === "มีปัญหา" ? "issue"
+    : s === "กำลังดำเนินการ" ? "work" : "";
+
+  return `<span class="badge ${c}">${esc(s || "ไม่ระบุสถานะ")}</span>`;
+}
+
+function render() {
+  let q = $("search").value.toLowerCase();
+  let f = $("filter").value;
+
+  let list = jobs.filter(j =>
+    (!f || j.status === f) &&
+    [j.id,j.customer,j.character,j.farm]
+      .join(" ").toLowerCase().includes(q)
+  );
+
+  $("total").textContent = jobs.length;
+
+  $("active").textContent = jobs.filter(j =>
+    ["กำลังฟาร์ม","กำลังดำเนินการ"].includes(j.status)
+  ).length;
+
+  $("done").textContent =
+    jobs.filter(j => j.status === "เสร็จสิ้น").length;
+
+  $("cards").innerHTML = list.length
+    ? list.map(j => `
+      <article class="card">
+        <div class="cardhead">
+          <div>
+            <div class="code">${esc(j.id || "")}</div>
+            <div class="char">${esc(j.character || "ไม่ระบุชื่อตัวละคร")}</div>
+            <div class="customer">ลูกค้า: ${esc(j.customer || "-")}</div>
+          </div>
+          ${badge(j.status)}
+        </div>
+
+        <div class="details">
+          <div class="detail">
+            <small>LEVEL ปัจจุบัน</small>
+            <b>${esc(j.level ?? "-")}</b>
+          </div>
+          <div class="detail">
+            <small>กำลังฟาร์ม</small>
+            <b>${esc(j.farm || "-")}</b>
+          </div>
+        </div>
+
+        <div class="label">ความคืบหน้า</div>
+        <div class="value">${esc(j.progress || "ยังไม่มีข้อมูล")}</div>
+
+        <div class="label">หมายเหตุจากผู้ดูแล</div>
+        <div class="note">📝 ${esc(j.note || "ไม่มีหมายเหตุ")}</div>
+
+        <div class="label">อัปเดตล่าสุด: ${esc(j.updatedAt || "-")}</div>
+      </article>
+    `).join("")
+    : '<div class="empty">ไม่พบรายการที่ค้นหา</div>';
+}
+
+$("search").addEventListener("input", render);
+$("filter").addEventListener("change", render);
+
+// รับข้อมูลจาก Firebase แบบเรียลไทม์
+db.ref("farmData/jobs").on("value", snapshot => {
+  const data = snapshot.val() || {};
+
+  jobs = Object.entries(data).map(([key, value]) => ({
+    ...value,
+    _key: key
+  }));
+
+  render();
+
+}, error => {
+  $("cards").innerHTML =
+    `<div class="empty">โหลดข้อมูลไม่สำเร็จ: ${esc(error.message)}</div>`;
+});
+</script>
