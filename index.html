@@ -1,6 +1,115 @@
-<!doctype html>
-<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blox Fruits Farm Tracker</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet"><style>
-:root{--bg:#080b18;--panel:#11172b;--panel2:#151d36;--text:#f4f6ff;--muted:#9ba7c7;--purple:#9b72ff;--blue:#4fc3ff;--line:#263252}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#25205a 0,transparent 35%),radial-gradient(ellipse at 0% 60%,#102c4d 0,transparent 35%),var(--bg);color:var(--text);font-family:Prompt,sans-serif;min-height:100vh}.wrap{max-width:1120px;margin:auto;padding:28px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:36px}.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;font-size:24px;box-shadow:0 8px 30px #765bff55}.brand b{font-size:18px;letter-spacing:.5px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:2px}.admin{color:#d8d2ff;text-decoration:none;border:1px solid #6752a8;padding:9px 15px;border-radius:12px;font-size:13px;background:#17132d}.hero{padding:30px;border:1px solid #34305d;border-radius:24px;background:linear-gradient(115deg,#21194bdf,#10243bdd);box-shadow:0 20px 70px #0005;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#8262ff22;right:-65px;top:-100px;filter:blur(4px)}.eyebrow{color:#9ddfff;font-size:12px;letter-spacing:2px;font-weight:600}.hero h1{font-size:clamp(25px,5vw,40px);margin:8px 0}.hero p{color:#bac6e7;margin:0;max-width:620px;font-size:14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 28px}.stat,.card{background:#11172beF;border:1px solid var(--line);border-radius:18px;padding:17px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:4px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.search{flex:1;min-width:200px;background:#11172b;border:1px solid var(--line);color:white;border-radius:12px;padding:12px 15px;font:inherit;outline:none}.search:focus{border-color:var(--blue)}select{background:#11172b;border:1px solid var(--line);color:white;border-radius:12px;padding:11px;font:inherit}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{padding:20px;transition:.2s transform,.2s border-color}.card:hover{transform:translateY(-3px);border-color:#6255a5}.cardhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.code{font-size:11px;color:#8998bd;letter-spacing:1px}.char{font-size:21px;font-weight:600;margin:4px 0}.customer{font-size:12px;color:var(--muted)}.badge{white-space:nowrap;padding:6px 10px;border-radius:30px;font-size:11px;background:#173b32;color:#75f0bd;border:1px solid #26644e}.badge.pause{background:#3a321b;color:#ffe18b;border-color:#6e5b28}.badge.done{background:#24204a;color:#c4aaff;border-color:#59459b}.badge.issue{background:#421e2a;color:#ff9cae;border-color:#7c3548}.badge.work{background:#142d4a;color:#82d3ff;border-color:#28577f}.details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.detail{background:#0b1020;border-radius:12px;padding:11px}.detail small{display:block;color:#8998bd;font-size:11px}.detail b{font-size:14px}.label{font-size:12px;color:#9ba7c7;margin:12px 0 4px}.value{font-size:13px;line-height:1.65}.note{background:linear-gradient(100deg,#201a43,#13253c);border:1px solid #383461;border-radius:13px;padding:12px;margin-top:8px;font-size:13px;line-height:1.6}.empty{grid-column:1/-1;text-align:center;padding:45px;color:var(--muted);border:1px dashed #394567;border-radius:18px}.foot{text-align:center;color:#7885a6;font-size:11px;margin-top:30px}@media(max-width:700px){.wrap{padding:18px 14px 40px}.top{margin-bottom:22px}.brand b{font-size:15px}.hero{padding:23px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:20px}.grid{grid-template-columns:1fr}.details{margin:13px 0}}
-</style></head><body><main class="wrap"><header class="top"><div class="brand"><div class="logo">⚔</div><div><b>JAVAU LOCO</b><small>FARM TRACKER</small></div></div><div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap"><a class="admin" href="https://www.facebook.com/share/1FSfuTGRxm/?mibextid=wwXIfr" target="_blank" rel="noopener">ติดต่อเรา ↗</a><a class="admin" href="admin.html">⚙ Admin</a></div></header><section class="hero"><div class="eyebrow">CUSTOMER TRACKING CENTER</div><h1>ติดตามสถานะการฟาร์ม</h1><p>ตรวจสอบสถานะตัวละคร ความคืบหน้า และหมายเหตุการให้บริการได้ที่นี่ ข้อมูลจะแสดงตามรายการล่าสุดที่ผู้ดูแลอัปเดต</p></section><section class="stats"><div class="stat"><small>รายการทั้งหมด</small><strong id="total">—</strong></div><div class="stat"><small>กำลังดำเนินการ</small><strong id="active">—</strong></div><div class="stat"><small>เสร็จสิ้น</small><strong id="done">—</strong></div></section><div class="toolbar"><input id="search" class="search" placeholder="ค้นหาชื่อตัวละคร / รหัสงาน / ลูกค้า"><select id="filter"><option value="">ทุกสถานะ</option><option>กำลังฟาร์ม</option><option>กำลังดำเนินการ</option><option>พักชั่วคราว</option><option>เสร็จสิ้น</option><option>มีปัญหา</option></select></div><section class="grid" id="cards"><div class="empty">กำลังโหลดข้อมูล…</div></section><div class="foot">JAVAU LOCO FARM TRACKER • ข้อมูลนี้เป็นข้อมูลการให้บริการ ไม่ใช่ข้อมูลจากเกมโดยตรง</div></main><script>
-let jobs=[];const $=id=>document.getElementById(id);function badge(s){let c=s==="เสร็จสิ้น"?"done":s==="พักชั่วคราว"?"pause":s==="มีปัญหา"?"issue":s==="กำลังดำเนินการ"?"work":"";return `<span class="badge ${c}">${s||"ไม่ระบุสถานะ"}</span>`}function render(){let q=$("search").value.toLowerCase(),f=$("filter").value;let list=jobs.filter(j=>(!f||j.status===f)&&[j.id,j.customer,j.character,j.farm].join(" ").toLowerCase().includes(q));$("total").textContent=jobs.length;$("active").textContent=jobs.filter(j=>["กำลังฟาร์ม","กำลังดำเนินการ"].includes(j.status)).length;$("done").textContent=jobs.filter(j=>j.status==="เสร็จสิ้น").length;$("cards").innerHTML=list.length?list.map(j=>`<article class="card"><div class="cardhead"><div><div class="code">${esc(j.id||"")}</div><div class="char">${esc(j.character||"ไม่ระบุชื่อตัวละคร")}</div><div class="customer">ลูกค้า: ${esc(j.customer||"-")}</div></div>${badge(j.status)}</div><div class="details"><div class="detail"><small>LEVEL ปัจจุบัน</small><b>${esc(j.level??"-")}</b></div><div class="detail"><small>กำลังฟาร์ม</small><b>${esc(j.farm||"-")}</b></div></div><div class="label">ความคืบหน้า</div><div class="value">${esc(j.progress||"ยังไม่มีข้อมูล")}</div><div class="label">หมายเหตุจากผู้ดูแล</div><div class="note">📝 ${esc(j.note||"ไม่มีหมายเหตุ")}</div><div class="label">อัปเดตล่าสุด: ${esc(j.updatedAt||"-")}</div></article>`).join(""):`<div class="empty">ไม่พบรายการที่ค้นหา</div>`}function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}$("search").addEventListener("input",render);$("filter").addEventListener("change",render);fetch("data.json?"+Date.now()).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{jobs=d.jobs||[];render()}).catch(()=>{$("cards").innerHTML='<div class="empty">โหลดข้อมูลไม่สำเร็จ กรุณาตรวจสอบว่าอัปโหลดไฟล์ data.json ไว้ใน GitHub แล้ว</div>'});
-</script></body></html>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCP-cO81iLcF_tse25di-99PBZTAkX1OGc",
+  authDomain: "javau-loco-farm-tracker.firebaseapp.com",
+  databaseURL: "https://javau-loco-farm-tracker-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "javau-loco-farm-tracker",
+  storageBucket: "javau-loco-farm-tracker.firebasestorage.app",
+  messagingSenderId: "871392799990",
+  appId: "1:871392799990:web:516ebd45f1af120432d0d7",
+  measurementId: "G-010NE6GHSP"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.database();
+const $ = id => document.getElementById(id);
+
+let jobs = [];
+
+function esc(v) {
+  return String(v ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+function badge(s) {
+  let c = s === "เสร็จสิ้น" ? "done"
+    : s === "พักชั่วคราว" ? "pause"
+    : s === "มีปัญหา" ? "issue"
+    : s === "กำลังดำเนินการ" ? "work" : "";
+
+  return `<span class="badge ${c}">${esc(s || "ไม่ระบุสถานะ")}</span>`;
+}
+
+function render() {
+  let q = $("search").value.toLowerCase();
+  let f = $("filter").value;
+
+  let list = jobs.filter(j =>
+    (!f || j.status === f) &&
+    [j.id,j.customer,j.character,j.farm]
+      .join(" ").toLowerCase().includes(q)
+  );
+
+  $("total").textContent = jobs.length;
+
+  $("active").textContent = jobs.filter(j =>
+    ["กำลังฟาร์ม","กำลังดำเนินการ"].includes(j.status)
+  ).length;
+
+  $("done").textContent =
+    jobs.filter(j => j.status === "เสร็จสิ้น").length;
+
+  $("cards").innerHTML = list.length
+    ? list.map(j => `
+      <article class="card">
+        <div class="cardhead">
+          <div>
+            <div class="code">${esc(j.id || "")}</div>
+            <div class="char">${esc(j.character || "ไม่ระบุชื่อตัวละคร")}</div>
+            <div class="customer">ลูกค้า: ${esc(j.customer || "-")}</div>
+          </div>
+          ${badge(j.status)}
+        </div>
+
+        <div class="details">
+          <div class="detail">
+            <small>LEVEL ปัจจุบัน</small>
+            <b>${esc(j.level ?? "-")}</b>
+          </div>
+          <div class="detail">
+            <small>กำลังฟาร์ม</small>
+            <b>${esc(j.farm || "-")}</b>
+          </div>
+        </div>
+
+        <div class="label">ความคืบหน้า</div>
+        <div class="value">${esc(j.progress || "ยังไม่มีข้อมูล")}</div>
+
+        <div class="label">หมายเหตุจากผู้ดูแล</div>
+        <div class="note">📝 ${esc(j.note || "ไม่มีหมายเหตุ")}</div>
+
+        <div class="label">อัปเดตล่าสุด: ${esc(j.updatedAt || "-")}</div>
+      </article>
+    `).join("")
+    : '<div class="empty">ไม่พบรายการที่ค้นหา</div>';
+}
+
+$("search").addEventListener("input", render);
+$("filter").addEventListener("change", render);
+
+// รับข้อมูลจาก Firebase แบบเรียลไทม์
+db.ref("farmData/jobs").on("value", snapshot => {
+  const data = snapshot.val() || {};
+
+  jobs = Object.entries(data).map(([key, value]) => ({
+    ...value,
+    _key: key
+  }));
+
+  render();
+
+}, error => {
+  $("cards").innerHTML =
+    `<div class="empty">โหลดข้อมูลไม่สำเร็จ: ${esc(error.message)}</div>`;
+});
+</script>
