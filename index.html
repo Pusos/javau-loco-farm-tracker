@@ -3,6 +3,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 
 <script>
+document.addEventListener("DOMContentLoaded", () => {
+
 const firebaseConfig = {
   apiKey: "AIzaSyCP-cO81iLcF_tse25di-99PBZTAkX1OGc",
   authDomain: "javau-loco-farm-tracker.firebaseapp.com",
@@ -14,102 +16,168 @@ const firebaseConfig = {
   measurementId: "G-010NE6GHSP"
 };
 
-firebase.initializeApp(firebaseConfig);
-
-const db = firebase.database();
 const $ = id => document.getElementById(id);
 
-let jobs = [];
+const requiredIds = [
+  "search",
+  "filter",
+  "total",
+  "active",
+  "done",
+  "cards"
+];
 
-function esc(v) {
-  return String(v ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[c]));
-}
+const missing = requiredIds.filter(id => !$(id));
 
-function badge(s) {
-  let c = s === "เสร็จสิ้น" ? "done"
-    : s === "พักชั่วคราว" ? "pause"
-    : s === "มีปัญหา" ? "issue"
-    : s === "กำลังดำเนินการ" ? "work" : "";
+if (missing.length) {
+  console.error("ไม่พบ HTML ID:", missing);
 
-  return `<span class="badge ${c}">${esc(s || "ไม่ระบุสถานะ")}</span>`;
-}
-
-function render() {
-  let q = $("search").value.toLowerCase();
-  let f = $("filter").value;
-
-  let list = jobs.filter(j =>
-    (!f || j.status === f) &&
-    [j.id,j.customer,j.character,j.farm]
-      .join(" ").toLowerCase().includes(q)
+  document.body.insertAdjacentHTML(
+    "beforeend",
+    `<div style="padding:20px;color:#dc2626">
+      ไม่พบ HTML Element: ${missing.join(", ")}
+    </div>`
   );
 
-  $("total").textContent = jobs.length;
-
-  $("active").textContent = jobs.filter(j =>
-    ["กำลังฟาร์ม","กำลังดำเนินการ"].includes(j.status)
-  ).length;
-
-  $("done").textContent =
-    jobs.filter(j => j.status === "เสร็จสิ้น").length;
-
-  $("cards").innerHTML = list.length
-    ? list.map(j => `
-      <article class="card">
-        <div class="cardhead">
-          <div>
-            <div class="code">${esc(j.id || "")}</div>
-            <div class="char">${esc(j.character || "ไม่ระบุชื่อตัวละคร")}</div>
-            <div class="customer">ลูกค้า: ${esc(j.customer || "-")}</div>
-          </div>
-          ${badge(j.status)}
-        </div>
-
-        <div class="details">
-          <div class="detail">
-            <small>LEVEL ปัจจุบัน</small>
-            <b>${esc(j.level ?? "-")}</b>
-          </div>
-          <div class="detail">
-            <small>กำลังฟาร์ม</small>
-            <b>${esc(j.farm || "-")}</b>
-          </div>
-        </div>
-
-        <div class="label">ความคืบหน้า</div>
-        <div class="value">${esc(j.progress || "ยังไม่มีข้อมูล")}</div>
-
-        <div class="label">หมายเหตุจากผู้ดูแล</div>
-        <div class="note">📝 ${esc(j.note || "ไม่มีหมายเหตุ")}</div>
-
-        <div class="label">อัปเดตล่าสุด: ${esc(j.updatedAt || "-")}</div>
-      </article>
-    `).join("")
-    : '<div class="empty">ไม่พบรายการที่ค้นหา</div>';
+  return;
 }
 
-$("search").addEventListener("input", render);
-$("filter").addEventListener("change", render);
+if (!window.firebase) {
+  $("cards").textContent = "ไม่สามารถโหลด Firebase ได้";
+  return;
+}
 
-// รับข้อมูลจาก Firebase แบบเรียลไทม์
-db.ref("farmData/jobs").on("value", snapshot => {
-  const data = snapshot.val() || {};
+try {
+  if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+  }
 
-  jobs = Object.entries(data).map(([key, value]) => ({
-    ...value,
-    _key: key
-  }));
+  const db = firebase.database();
 
-  render();
+  let jobs = [];
 
-}, error => {
-  $("cards").innerHTML =
-    `<div class="empty">โหลดข้อมูลไม่สำเร็จ: ${esc(error.message)}</div>`;
+  function esc(v) {
+    return String(v ?? "").replace(/[&<>"']/g, c => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[c]));
+  }
+
+  function badge(s) {
+    const c = s === "เสร็จสิ้น" ? "done"
+      : s === "พักชั่วคราว" ? "pause"
+      : s === "มีปัญหา" ? "issue"
+      : s === "กำลังดำเนินการ" ? "work" : "";
+
+    return `<span class="badge ${c}">
+      ${esc(s || "ไม่ระบุสถานะ")}
+    </span>`;
+  }
+
+  function render() {
+    const q = $("search").value.toLowerCase();
+    const f = $("filter").value;
+
+    const list = jobs.filter(j =>
+      (!f || j.status === f) &&
+      [j.id, j.customer, j.character, j.farm]
+        .join(" ")
+        .toLowerCase()
+        .includes(q)
+    );
+
+    $("total").textContent = jobs.length;
+
+    $("active").textContent = jobs.filter(j =>
+      ["กำลังฟาร์ม", "กำลังดำเนินการ"]
+        .includes(j.status)
+    ).length;
+
+    $("done").textContent =
+      jobs.filter(j => j.status === "เสร็จสิ้น").length;
+
+    $("cards").innerHTML = list.length
+      ? list.map(j => `
+        <article class="card">
+          <div class="cardhead">
+            <div>
+              <div class="code">${esc(j.id || "")}</div>
+              <div class="char">
+                ${esc(j.character || "ไม่ระบุชื่อตัวละคร")}
+              </div>
+              <div class="customer">
+                ลูกค้า: ${esc(j.customer || "-")}
+              </div>
+            </div>
+            ${badge(j.status)}
+          </div>
+
+          <div class="details">
+            <div class="detail">
+              <small>LEVEL ปัจจุบัน</small>
+              <b>${esc(j.level ?? "-")}</b>
+            </div>
+
+            <div class="detail">
+              <small>กำลังฟาร์ม</small>
+              <b>${esc(j.farm || "-")}</b>
+            </div>
+          </div>
+
+          <div class="label">ความคืบหน้า</div>
+          <div class="value">
+            ${esc(j.progress || "ยังไม่มีข้อมูล")}
+          </div>
+
+          <div class="label">หมายเหตุจากผู้ดูแล</div>
+          <div class="note">
+            📝 ${esc(j.note || "ไม่มีหมายเหตุ")}
+          </div>
+
+          <div class="label">
+            อัปเดตล่าสุด: ${esc(j.updatedAt || "-")}
+          </div>
+        </article>
+      `).join("")
+      : '<div class="empty">ไม่พบรายการที่ค้นหา</div>';
+  }
+
+  $("search").addEventListener("input", render);
+  $("filter").addEventListener("change", render);
+
+  $("cards").textContent = "กำลังโหลดข้อมูลจาก Firebase...";
+
+  db.ref("farmData/jobs").on("value", snapshot => {
+
+    const data = snapshot.val() || {};
+
+    jobs = Object.entries(data).map(([key, value]) => ({
+      ...value,
+      _key: key
+    }));
+
+    render();
+
+  }, error => {
+
+    console.error("Firebase Error:", error);
+
+    $("cards").textContent =
+      "โหลดข้อมูลไม่สำเร็จ: " + error.message;
+
+  });
+
+} catch (error) {
+
+  console.error("Application Error:", error);
+
+  $("cards").textContent =
+    "เกิดข้อผิดพลาด: " + error.message;
+
+}
+
 });
 </script>
