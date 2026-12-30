@@ -1,76 +1,431 @@
 
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b19">
+<title>JAVAU LOCO FARM TRACKER</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#0c0912;
+  --panel:#181321;
+  --panel2:#21182e;
+  --orange:#ff8b35;
+  --purple:#a855f7;
+  --text:#f8f5ff;
+  --muted:#aaa0b8;
+  --border:#332541;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:'Kanit',sans-serif;
+  background:
+    radial-gradient(ellipse at 80% 0%,#48205c55,transparent 40%),
+    radial-gradient(ellipse at 0% 60%,#a54a1920,transparent 40%),
+    var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+a { color:inherit;text-decoration:none; }
+button,input,select { font-family:inherit; }
+
+.navbar {
+  height:75px;
+  padding:0 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  background:#100b19eF;
+  position:sticky;
+  top:0;
+  z-index:10;
+  backdrop-filter:blur(15px);
+}
+.logo {
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.logo span { color:var(--orange); }
+.logo small {
+  display:block;
+  font-size:10px;
+  letter-spacing:3px;
+  color:var(--muted);
+  font-weight:400;
+}
+.contact {
+  background:linear-gradient(120deg,#9333ea,#6d28d9);
+  padding:10px 20px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:600;
+  transition:.2s;
+}
+.contact:hover { transform:translateY(-2px); }
+
+.hero {
+  padding:65px 7% 45px;
+  text-align:center;
+  position:relative;
+}
+.hero-tag {
+  display:inline-block;
+  color:var(--orange);
+  border:1px solid #ff8b3555;
+  background:#ff8b3510;
+  padding:6px 16px;
+  border-radius:30px;
+  font-size:12px;
+  letter-spacing:2px;
+}
+.hero h1 {
+  font-size:clamp(30px,5vw,55px);
+  line-height:1.2;
+  margin:20px 0 10px;
+  font-weight:800;
+}
+.hero h1 span {
+  background:linear-gradient(90deg,#ffad53,#c084fc);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero p { color:var(--muted);margin:0; }
+
+.container {
+  width:86%;
+  max-width:1250px;
+  margin:auto;
+  padding-bottom:60px;
+}
+.section-title {
+  font-size:22px;
+  font-weight:700;
+  margin:30px 0 20px;
+}
+.section-title span { color:var(--orange); }
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.stat {
+  background:linear-gradient(145deg,#21182e,#17111f);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:23px;
+  position:relative;
+  overflow:hidden;
+  transition:.25s;
+}
+.stat:hover {
+  transform:translateY(-4px);
+  border-color:#a855f766;
+}
+.stat small { color:var(--muted); }
+.stat h2 {
+  font-size:35px;
+  margin:7px 0 0;
+}
+.stat .symbol {
+  position:absolute;
+  right:20px;
+  top:20px;
+  font-size:28px;
+  opacity:.7;
+}
+.stat:nth-child(1) h2 {color:#ffad53;}
+.stat:nth-child(2) h2 {color:#c084fc;}
+.stat:nth-child(3) h2 {color:#4ade80;}
+
+.toolbar {
+  display:flex;
+  gap:12px;
+  margin-bottom:22px;
+}
+.search-wrap { flex:1; }
+.search-wrap input,select {
+  width:100%;
+  padding:13px 16px;
+  background:#191321;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:11px;
+  outline:none;
+  font-size:14px;
+}
+.search-wrap input:focus,select:focus {
+  border-color:var(--purple);
+}
+select { width:210px; }
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+.job {
+  background:linear-gradient(145deg,#21182e,#17111f);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:22px;
+  animation:show .35s ease both;
+  transition:.25s;
+}
+.job:hover {
+  transform:translateY(-3px);
+  border-color:#a855f766;
+}
+@keyframes show {
+  from {opacity:0;transform:translateY(10px)}
+  to {opacity:1;transform:translateY(0)}
+}
+.job-head {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:flex-start;
+  margin-bottom:20px;
+}
+.job-id {
+  color:var(--orange);
+  font-size:12px;
+  font-weight:600;
+}
+.job-name {
+  font-size:19px;
+  font-weight:700;
+  margin-top:4px;
+}
+.customer {
+  font-size:12px;
+  color:var(--muted);
+}
+.badge {
+  padding:6px 11px;
+  border-radius:8px;
+  font-size:11px;
+  white-space:nowrap;
+  background:#ffffff12;
+  color:#ddd;
+}
+.badge.done {background:#14532d;color:#86efac;}
+.badge.pause {background:#713f12;color:#fcd34d;}
+.badge.issue {background:#7f1d1d;color:#fca5a5;}
+.badge.work {background:#4c1d95;color:#d8b4fe;}
+
+.details {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.detail {
+  background:#0e0a15;
+  border:1px solid #30223c;
+  border-radius:10px;
+  padding:12px;
+}
+.detail small {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+}
+.detail b { font-size:16px; }
+
+.label {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:17px;
+  margin-bottom:6px;
+}
+.value {font-size:14px;}
+.note {
+  background:#0e0a15;
+  border-radius:9px;
+  padding:12px;
+  font-size:13px;
+  color:#d9cde8;
+  min-height:42px;
+}
+.updated {
+  color:#8e819d;
+  font-size:11px;
+  margin-top:15px;
+}
+
+.empty {
+  grid-column:1/-1;
+  text-align:center;
+  background:var(--panel);
+  border:1px dashed var(--border);
+  border-radius:15px;
+  padding:45px 15px;
+  color:var(--muted);
+}
+.loading {
+  color:#c084fc;
+}
+.error {color:#fca5a5;}
+
+.footer {
+  border-top:1px solid var(--border);
+  text-align:center;
+  padding:35px 15px;
+  color:var(--muted);
+  font-size:12px;
+}
+.footer strong {color:var(--orange);}
+
+@media(max-width:700px) {
+  .navbar {padding:0 5%;height:65px;}
+  .logo {font-size:16px;}
+  .contact {padding:8px 12px;font-size:11px;}
+  .hero {padding:45px 5% 30px;}
+  .container {width:90%;}
+  .stats {gap:8px;}
+  .stat {padding:14px 10px;}
+  .stat h2 {font-size:26px;}
+  .stat small {font-size:10px;}
+  .stat .symbol {display:none;}
+  .toolbar {flex-direction:column;}
+  select {width:100%;}
+  .grid {grid-template-columns:1fr;}
+  .job {padding:17px;}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="logo">
+    JAVAU <span>LOCO</span>
+    <small>FARM TRACKER</small>
+  </div>
+  <a class="contact"
+     href="https://www.facebook.com/share/1FSfuTGRxm/?mibextid=wwXIfr"
+     target="_blank" rel="noopener">
+     CONTACT US ↗
+  </a>
+</header>
+
+<section class="hero">
+  <div class="hero-tag">✦ PREMIUM FARMING SERVICE ✦</div>
+  <h1>JAVAU LOCO <span>FARM TRACKER</span></h1>
+  <p>ระบบติดตามสถานะการฟาร์ม Blox Fruits แบบเรียลไทม์</p>
+</section>
+
+<main class="container">
+
+  <div class="section-title">
+    FARM <span>DASHBOARD</span>
+  </div>
+
+  <section class="stats">
+
+    <div class="stat">
+      <div class="symbol">📋</div>
+      <small>รายการฟาร์มทั้งหมด</small>
+      <h2 id="total">0</h2>
+    </div>
+
+    <div class="stat">
+      <div class="symbol">⚔️</div>
+      <small>กำลังดำเนินการ</small>
+      <h2 id="active">0</h2>
+    </div>
+
+    <div class="stat">
+      <div class="symbol">✓</div>
+      <small>งานเสร็จสิ้น</small>
+      <h2 id="done">0</h2>
+    </div>
+
+  </section>
+
+  <div class="section-title">
+    FARM <span>ACTIVITY</span>
+  </div>
+
+  <section class="toolbar">
+
+    <div class="search-wrap">
+      <input
+        type="search"
+        id="search"
+        placeholder="🔎 ค้นหารหัสงาน ชื่อลูกค้า หรือตัวละคร..."
+      >
+    </div>
+
+    <select id="filter">
+      <option value="">ทุกสถานะ</option>
+      <option value="กำลังดำเนินการ">กำลังดำเนินการ</option>
+      <option value="กำลังฟาร์ม">กำลังฟาร์ม</option>
+      <option value="เสร็จสิ้น">เสร็จสิ้น</option>
+      <option value="พักชั่วคราว">พักชั่วคราว</option>
+      <option value="มีปัญหา">มีปัญหา</option>
+    </select>
+
+  </section>
+
+  <section class="grid" id="cards">
+    <div class="empty loading">กำลังเชื่อมต่อ Firebase...</div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <strong>JAVAU LOCO FARM TRACKER</strong>
+  <p>© 2026 JAVAU LOCO | All Rights Reserved</p>
+  <p>Powered by Firebase Realtime Database</p>
+</footer>
+
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
 
-const firebaseConfig = {
-  apiKey: "AIzaSyCP-cO81iLcF_tse25di-99PBZTAkX1OGc",
-  authDomain: "javau-loco-farm-tracker.firebaseapp.com",
-  databaseURL: "https://javau-loco-farm-tracker-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "javau-loco-farm-tracker",
-  storageBucket: "javau-loco-farm-tracker.firebasestorage.app",
-  messagingSenderId: "871392799990",
-  appId: "1:871392799990:web:516ebd45f1af120432d0d7",
-  measurementId: "G-010NE6GHSP"
-};
+  const firebaseConfig = {
+    apiKey: "AIzaSyCP-cO81iLcF_tse25di-99PBZTAkX1OGc",
+    authDomain: "javau-loco-farm-tracker.firebaseapp.com",
+    databaseURL: "https://javau-loco-farm-tracker-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "javau-loco-farm-tracker",
+    storageBucket: "javau-loco-farm-tracker.firebasestorage.app",
+    messagingSenderId: "871392799990",
+    appId: "1:871392799990:web:516ebd45f1af120432d0d7",
+    measurementId: "G-010NE6GHSP"
+  };
 
-const $ = id => document.getElementById(id);
-
-const requiredIds = [
-  "search",
-  "filter",
-  "total",
-  "active",
-  "done",
-  "cards"
-];
-
-const missing = requiredIds.filter(id => !$(id));
-
-if (missing.length) {
-  console.error("ไม่พบ HTML ID:", missing);
-
-  document.body.insertAdjacentHTML(
-    "beforeend",
-    `<div style="padding:20px;color:#dc2626">
-      ไม่พบ HTML Element: ${missing.join(", ")}
-    </div>`
-  );
-
-  return;
-}
-
-if (!window.firebase) {
-  $("cards").textContent = "ไม่สามารถโหลด Firebase ได้";
-  return;
-}
-
-try {
-  if (!firebase.apps.length) {
-    firebase.initializeApp(firebaseConfig);
-  }
-
-  const db = firebase.database();
+  const $ = id => document.getElementById(id);
 
   let jobs = [];
 
   function esc(v) {
     return String(v ?? "").replace(/[&<>"']/g, c => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
     }[c]));
   }
 
   function badge(s) {
-    const c = s === "เสร็จสิ้น" ? "done"
-      : s === "พักชั่วคราว" ? "pause"
-      : s === "มีปัญหา" ? "issue"
-      : s === "กำลังดำเนินการ" ? "work" : "";
+    const c =
+      s === "เสร็จสิ้น" ? "done" :
+      s === "พักชั่วคราว" ? "pause" :
+      s === "มีปัญหา" ? "issue" :
+      ["กำลังดำเนินการ","กำลังฟาร์ม"].includes(s) ? "work" : "";
 
     return `<span class="badge ${c}">
       ${esc(s || "ไม่ระบุสถานะ")}
@@ -78,22 +433,24 @@ try {
   }
 
   function render() {
-    const q = $("search").value.toLowerCase();
+
+    const q = $("search").value.trim().toLowerCase();
     const f = $("filter").value;
 
     const list = jobs.filter(j =>
       (!f || j.status === f) &&
-      [j.id, j.customer, j.character, j.farm]
-        .join(" ")
-        .toLowerCase()
-        .includes(q)
+      [
+        j.id,
+        j.customer,
+        j.character,
+        j.farm
+      ].join(" ").toLowerCase().includes(q)
     );
 
     $("total").textContent = jobs.length;
 
     $("active").textContent = jobs.filter(j =>
-      ["กำลังฟาร์ม", "กำลังดำเนินการ"]
-        .includes(j.status)
+      ["กำลังฟาร์ม","กำลังดำเนินการ"].includes(j.status)
     ).length;
 
     $("done").textContent =
@@ -101,21 +458,24 @@ try {
 
     $("cards").innerHTML = list.length
       ? list.map(j => `
-        <article class="card">
-          <div class="cardhead">
+        <article class="job">
+
+          <div class="job-head">
             <div>
-              <div class="code">${esc(j.id || "")}</div>
-              <div class="char">
+              <div class="job-id">${esc(j.id || "")}</div>
+              <div class="job-name">
                 ${esc(j.character || "ไม่ระบุชื่อตัวละคร")}
               </div>
               <div class="customer">
                 ลูกค้า: ${esc(j.customer || "-")}
               </div>
             </div>
+
             ${badge(j.status)}
           </div>
 
           <div class="details">
+
             <div class="detail">
               <small>LEVEL ปัจจุบัน</small>
               <b>${esc(j.level ?? "-")}</b>
@@ -125,6 +485,7 @@ try {
               <small>กำลังฟาร์ม</small>
               <b>${esc(j.farm || "-")}</b>
             </div>
+
           </div>
 
           <div class="label">ความคืบหน้า</div>
@@ -137,47 +498,75 @@ try {
             📝 ${esc(j.note || "ไม่มีหมายเหตุ")}
           </div>
 
-          <div class="label">
+          <div class="updated">
             อัปเดตล่าสุด: ${esc(j.updatedAt || "-")}
           </div>
+
         </article>
       `).join("")
       : '<div class="empty">ไม่พบรายการที่ค้นหา</div>';
+
   }
 
   $("search").addEventListener("input", render);
   $("filter").addEventListener("change", render);
 
-  $("cards").textContent = "กำลังโหลดข้อมูลจาก Firebase...";
+  try {
 
-  db.ref("farmData/jobs").on("value", snapshot => {
+    if (!window.firebase) {
+      throw new Error("ไม่สามารถโหลด Firebase SDK ได้");
+    }
 
-    const data = snapshot.val() || {};
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
 
-    jobs = Object.entries(data).map(([key, value]) => ({
-      ...value,
-      _key: key
-    }));
+    const db = firebase.database();
 
-    render();
+    $("cards").innerHTML =
+      '<div class="empty loading">กำลังโหลดรายการฟาร์ม...</div>';
 
-  }, error => {
+    db.ref("farmData/jobs").on("value", snapshot => {
 
-    console.error("Firebase Error:", error);
+      const data = snapshot.val() || {};
 
-    $("cards").textContent =
-      "โหลดข้อมูลไม่สำเร็จ: " + error.message;
+      jobs = Object.entries(data)
+        .filter(([key,value]) =>
+          value && typeof value === "object"
+        )
+        .map(([key,value]) => ({
+          ...value,
+          _key:key
+        }));
 
-  });
+      render();
 
-} catch (error) {
+    }, error => {
 
-  console.error("Application Error:", error);
+      console.error("Firebase Error:", error);
 
-  $("cards").textContent =
-    "เกิดข้อผิดพลาด: " + error.message;
+      $("cards").innerHTML =
+        `<div class="empty error">
+          โหลดข้อมูลไม่สำเร็จ<br>
+          ${esc(error.message)}
+        </div>`;
 
-}
+    });
+
+  } catch(error) {
+
+    console.error("Application Error:", error);
+
+    $("cards").innerHTML =
+      `<div class="empty error">
+        เกิดข้อผิดพลาด<br>
+        ${esc(error.message)}
+      </div>`;
+
+  }
 
 });
 </script>
+
+</body>
+</html>
