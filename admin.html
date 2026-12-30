@@ -1,238 +1,1032 @@
 
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ADMIN | JAVAU LOCO FARM TRACKER</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Prompt', sans-serif;
+  background:
+    radial-gradient(circle at top right,#253b70 0%,transparent 35%),
+    linear-gradient(135deg,#080d1c,#101a30);
+  color: #f5f7ff;
+  min-height: 100vh;
+}
+
+button,input,select,textarea {
+  font-family: inherit;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5%;
+  background: rgba(10,18,38,.8);
+  border-bottom: 1px solid #263b5e;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(15px);
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.logo span {
+  color: #5ed6ff;
+}
+
+.header a {
+  color: #a8dfff;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.container {
+  width: 94%;
+  max-width: 1100px;
+  margin: 30px auto;
+}
+
+.panel {
+  background: rgba(20,31,55,.92);
+  border: 1px solid #304568;
+  border-radius: 18px;
+  padding: 25px;
+  margin-bottom: 22px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.18);
+}
+
+h2 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #9baccb;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field.full {
+  grid-column: 1/-1;
+}
+
+.field label {
+  font-size: 13px;
+  color: #b9c8e6;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  background: #0b1428;
+  color: white;
+  border: 1px solid #344a70;
+  border-radius: 10px;
+  padding: 12px 14px;
+  outline: none;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: #54c8ff;
+  box-shadow: 0 0 0 3px rgba(84,200,255,.12);
+}
+
+.field textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.btn {
+  border: none;
+  background: linear-gradient(110deg,#4679ff,#36b9e8);
+  color: white;
+  border-radius: 10px;
+  padding: 11px 18px;
+  cursor: pointer;
+  font-size: 13px;
+  margin-top: 15px;
+  transition: .2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn.secondary {
+  background: #263b5d;
+  border: 1px solid #456086;
+}
+
+.btn.danger {
+  background: #a9344e;
+}
+
+.status-message {
+  font-size: 13px;
+  margin-top: 12px;
+  color: #70d8ff;
+  min-height: 20px;
+}
+
+.search {
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  background: #0b1428;
+  color: white;
+  border: 1px solid #344a70;
+  margin: 15px 0;
+  font-size: 14px;
+}
+
+.job {
+  padding: 17px;
+  border: 1px solid #304568;
+  border-radius: 13px;
+  margin-top: 12px;
+  background: #101d35;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.job-info {
+  min-width: 0;
+}
+
+.job-info h3 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.job-info p {
+  color: #9eb0d0;
+  font-size: 12px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.job-actions {
+  display: flex;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.job-actions button {
+  margin: 0;
+}
+
+.empty {
+  color: #9baccb;
+  text-align: center;
+  padding: 30px 10px;
+  font-size: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.stat {
+  background: #0c1830;
+  border: 1px solid #304568;
+  border-radius: 13px;
+  padding: 15px;
+}
+
+.stat small {
+  color: #9baccb;
+  font-size: 12px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 25px;
+  margin-top: 5px;
+  color: #63d5ff;
+}
+
+.badge {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 11px;
+  background: #244c70;
+  color: #bdeaff;
+}
+
+@media(max-width:650px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .job {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .job-actions {
+    width: 100%;
+  }
+
+  .job-actions button {
+    flex: 1;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    padding: 15px 4%;
+  }
+
+  .logo {
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="logo">
+    JAVAU <span>LOCO</span> FARM TRACKER
+    <div style="font-size:11px;color:#8fa5c8;font-weight:400">
+      ADMIN CONTROL PANEL
+    </div>
+  </div>
+
+  <a href="index.html">← หน้าลูกค้า</a>
+</header>
+
+<main class="container">
+
+<!-- LOGIN -->
+
+<section class="panel" id="loginPanel">
+
+  <h2>เข้าสู่ระบบ Admin</h2>
+
+  <p class="subtitle">
+    กรุณาเข้าสู่ระบบด้วยบัญชีเจ้าของฟาร์ม
+  </p>
+
+  <div class="field">
+    <label>อีเมล</label>
+    <input
+      type="email"
+      id="email"
+      autocomplete="username"
+      placeholder="Admin Email">
+  </div>
+
+  <div class="field" style="margin-top:15px">
+    <label>รหัสผ่าน</label>
+    <input
+      type="password"
+      id="password"
+      autocomplete="current-password"
+      placeholder="Admin Password">
+  </div>
+
+  <button class="btn" id="loginBtn">
+    เข้าสู่ระบบ
+  </button>
+
+  <div class="status-message" id="loginMessage"></div>
+
+</section>
+
+<!-- ADMIN -->
+
+<section class="hidden" id="adminPanel">
+
+  <section class="panel">
+
+    <h2>Dashboard</h2>
+
+    <p class="subtitle" id="adminEmail"></p>
+
+    <div class="stats">
+
+      <div class="stat">
+        <small>รายการทั้งหมด</small>
+        <strong id="totalCount">0</strong>
+      </div>
+
+      <div class="stat">
+        <small>กำลังดำเนินการ</small>
+        <strong id="activeCount">0</strong>
+      </div>
+
+      <div class="stat">
+        <small>เสร็จสิ้น</small>
+        <strong id="doneCount">0</strong>
+      </div>
+
+    </div>
+
+    <button class="btn secondary" id="logoutBtn">
+      ออกจากระบบ
+    </button>
+
+  </section>
+
+  <!-- FORM -->
+
+  <section class="panel">
+
+    <h2 id="formTitle">เพิ่มรายการฟาร์ม</h2>
+
+    <p class="subtitle">
+      กรอกข้อมูลการให้บริการฟาร์ม
+    </p>
+
+    <div class="form-grid">
+
+      <div class="field">
+        <label>รหัสงาน *</label>
+        <input id="jobId" placeholder="เช่น FARM001">
+      </div>
+
+      <div class="field">
+        <label>ชื่อลูกค้า</label>
+        <input id="customer" placeholder="ชื่อลูกค้า">
+      </div>
+
+      <div class="field">
+        <label>ชื่อตัวละคร *</label>
+        <input id="character" placeholder="Character Name">
+      </div>
+
+      <div class="field">
+        <label>เลเวลปัจจุบัน</label>
+        <input id="level" type="number" min="0" placeholder="Level">
+      </div>
+
+      <div class="field">
+        <label>สถานะ</label>
+        <select id="jobStatus">
+          <option>กำลังฟาร์ม</option>
+          <option>กำลังดำเนินการ</option>
+          <option>พักชั่วคราว</option>
+          <option>เสร็จสิ้น</option>
+          <option>มีปัญหา</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>กำลังฟาร์มอะไรอยู่</label>
+        <input id="farm" placeholder="รายละเอียดการฟาร์ม">
+      </div>
+
+      <div class="field full">
+        <label>ความคืบหน้า</label>
+        <input id="progress" placeholder="รายละเอียดความคืบหน้า">
+      </div>
+
+      <div class="field full">
+        <label>หมายเหตุ</label>
+        <textarea id="note" placeholder="หมายเหตุเพิ่มเติม"></textarea>
+      </div>
+
+    </div>
+
+    <button class="btn" id="saveBtn">
+      ＋ บันทึกรายการ
+    </button>
+
+    <button class="btn secondary" id="clearBtn">
+      ล้างข้อมูล
+    </button>
+
+    <div class="status-message" id="saveMessage"></div>
+
+  </section>
+
+  <!-- LIST -->
+
+  <section class="panel">
+
+    <h2>จัดการรายการฟาร์ม</h2>
+
+    <input
+      class="search"
+      id="search"
+      placeholder="ค้นหารหัสงาน / ชื่อลูกค้า / ตัวละคร">
+
+    <div id="jobList">
+      <div class="empty">กำลังโหลดข้อมูล...</div>
+    </div>
+
+  </section>
+
+</section>
+
+</main>
+
+<!-- FIREBASE -->
+
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 
 <script>
+
+// ========================================
+// FIREBASE CONFIG
+// ========================================
+
 const firebaseConfig = {
+
   apiKey: "AIzaSyCP-cO81iLcF_tse25di-99PBZTAkX1OGc",
+
   authDomain: "javau-loco-farm-tracker.firebaseapp.com",
-  databaseURL: "https://javau-loco-farm-tracker-default-rtdb.asia-southeast1.firebasedatabase.app",
+
+  databaseURL:
+  "https://javau-loco-farm-tracker-default-rtdb.asia-southeast1.firebasedatabase.app",
+
   projectId: "javau-loco-farm-tracker",
-  storageBucket: "javau-loco-farm-tracker.firebasestorage.app",
+
+  storageBucket:
+  "javau-loco-farm-tracker.firebasestorage.app",
+
   messagingSenderId: "871392799990",
+
   appId: "1:871392799990:web:516ebd45f1af120432d0d7",
+
   measurementId: "G-010NE6GHSP"
+
 };
+
+// ========================================
+// ADMIN UID
+// ========================================
+
+const ADMIN_UID = "UREfibzuwRhDPaqsyGGOaMuIHN73";
+
+// ========================================
+// INITIALIZE
+// ========================================
 
 firebase.initializeApp(firebaseConfig);
 
 const auth = firebase.auth();
+
 const db = firebase.database();
+
 const jobsRef = db.ref("farmData/jobs");
 
 const $ = id => document.getElementById(id);
 
-const fields = [
-  "id","customer","character","level",
-  "status","farm","progress","note"
-];
-
 let jobs = [];
-let editKey = null;
+
+let editingKey = null;
+
 let jobsListener = null;
 
-function safe(v) {
-  return String(v ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[c]));
+// ========================================
+// SECURITY / UTILITIES
+// ========================================
+
+function escapeHTML(value) {
+
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+
 }
 
-function stamp() {
-  return new Date().toLocaleString("th-TH", {
-    dateStyle:"medium",
-    timeStyle:"short"
-  });
+function isAdmin(user) {
+
+  return !!user && user.uid === ADMIN_UID;
+
 }
 
-function clearForm() {
-  fields.forEach(k => {
-    $(k).value = k === "status" ? "กำลังฟาร์ม" : "";
-  });
+function showMessage(id, message) {
 
-  editKey = null;
-  $("save").textContent = "＋ บันทึกรายการ";
+  $(id).textContent = message;
+
 }
 
-function render() {
-  $("list").innerHTML = jobs.length
-    ? jobs.map(j => `
-      <div class="row">
-        <div>
-          <b>${safe(j.character || "-")}</b><br>
-          <small>
-            ${safe(j.id || "")} •
-            ${safe(j.status || "")} •
-            ${safe(j.farm || "")}
-          </small>
-        </div>
+function setLoading(button, loading, normalText) {
 
-        <div class="actions">
-          <button class="btn alt"
-            onclick="editJob('${j._key}')">แก้ไข</button>
+  button.disabled = loading;
 
-          <button class="btn red"
-            onclick="deleteJob('${j._key}')">ลบ</button>
-        </div>
-      </div>
-    `).join("")
-    : '<div class="empty">ยังไม่มีรายการ</div>';
+  button.textContent = loading
+    ? "กำลังดำเนินการ..."
+    : normalText;
+
 }
 
-// Login
-$("login").onclick = async () => {
-  $("loginMsg").textContent = "กำลังเข้าสู่ระบบ...";
+// ========================================
+// AUTHENTICATION
+// ========================================
+
+$("loginBtn").addEventListener("click", async () => {
+
+  const email = $("email").value.trim();
+
+  const password = $("password").value;
+
+  if (!email || !password) {
+
+    showMessage("loginMessage","กรุณากรอกอีเมลและรหัสผ่าน");
+
+    return;
+
+  }
+
+  const btn = $("loginBtn");
+
+  setLoading(btn,true,"เข้าสู่ระบบ");
 
   try {
-    await auth.signInWithEmailAndPassword(
-      $("email").value.trim(),
-      $("password").value
-    );
+
+    await auth.signInWithEmailAndPassword(email,password);
 
     $("password").value = "";
 
-  } catch (error) {
-    $("loginMsg").textContent = error.message;
+    showMessage("loginMessage","เข้าสู่ระบบสำเร็จ");
+
+  } catch(error) {
+
+    showMessage("loginMessage","เข้าสู่ระบบไม่สำเร็จ: " + error.message);
+
+  } finally {
+
+    setLoading(btn,false,"เข้าสู่ระบบ");
+
   }
-};
 
-// Logout
-$("logout").onclick = () => auth.signOut();
+});
 
-// ตรวจสอบบัญชีที่เข้าสู่ระบบ
+// Enter เพื่อ Login
+$("password").addEventListener("keydown", event => {
+
+  if(event.key === "Enter") $("loginBtn").click();
+
+});
+
+// ========================================
+// AUTH STATE
+// ========================================
+
 auth.onAuthStateChanged(user => {
 
-  if (jobsListener) {
-    jobsRef.off("value", jobsListener);
+  if(jobsListener) {
+
+    jobsRef.off("value",jobsListener);
+
     jobsListener = null;
+
   }
 
-  const allowedUID = "UREfibzuwRhDPaqsyGGOaMuIHN73";
+  jobs = [];
 
-  if (!user) {
+  renderJobs();
+
+  if(!user) {
+
     $("loginPanel").classList.remove("hidden");
+
     $("adminPanel").classList.add("hidden");
-    $("listPanel").classList.add("hidden");
-    jobs = [];
+
     return;
+
   }
 
-  // ตรวจสอบ UID เจ้าของฟาร์ม
-  if (user.uid !== allowedUID) {
+  if(!isAdmin(user)) {
+
     auth.signOut();
-    $("loginMsg").textContent = "บัญชีนี้ไม่มีสิทธิ์ Admin";
+
+    showMessage("loginMessage","บัญชีนี้ไม่มีสิทธิ์ Admin");
+
     return;
+
   }
 
   $("loginPanel").classList.add("hidden");
+
   $("adminPanel").classList.remove("hidden");
-  $("listPanel").classList.remove("hidden");
 
-  $("who").textContent = "เข้าสู่ระบบแล้ว: " + user.email;
+  $("adminEmail").textContent =
+    "เข้าสู่ระบบแล้ว: " + user.email;
 
-  jobsListener = jobsRef.on("value", snapshot => {
+  jobsListener = jobsRef.on("value",snapshot => {
+
     const data = snapshot.val() || {};
 
-    jobs = Object.entries(data).map(([key, value]) => ({
+    jobs = Object.entries(data).map(([key,value]) => ({
       ...value,
-      _key: key
+      _key:key
     }));
 
-    render();
+    renderJobs();
 
-  }, error => {
-    $("saveMsg").textContent = error.message;
+  },error => {
+
+    showMessage("saveMessage","โหลดข้อมูลไม่สำเร็จ: " + error.message);
+
   });
+
 });
 
-// เพิ่ม / แก้ไขข้อมูล
-$("save").onclick = async () => {
+// ========================================
+// LOGOUT
+// ========================================
+
+$("logoutBtn").addEventListener("click", async () => {
+
+  try {
+
+    await auth.signOut();
+
+    clearForm();
+
+  } catch(error) {
+
+    showMessage("saveMessage",error.message);
+
+  }
+
+});
+
+// ========================================
+// FORM
+// ========================================
+
+function getFormData() {
+
+  const levelValue = $("level").value.trim();
+
+  return {
+
+    id: $("jobId").value.trim(),
+
+    customer: $("customer").value.trim(),
+
+    character: $("character").value.trim(),
+
+    level: levelValue === ""
+      ? "-"
+      : Number(levelValue),
+
+    status: $("jobStatus").value,
+
+    farm: $("farm").value.trim(),
+
+    progress: $("progress").value.trim(),
+
+    note: $("note").value.trim(),
+
+    updatedAt: new Date().toISOString()
+
+  };
+
+}
+
+function clearForm() {
+
+  $("jobId").value = "";
+
+  $("customer").value = "";
+
+  $("character").value = "";
+
+  $("level").value = "";
+
+  $("jobStatus").value = "กำลังฟาร์ม";
+
+  $("farm").value = "";
+
+  $("progress").value = "";
+
+  $("note").value = "";
+
+  editingKey = null;
+
+  $("formTitle").textContent = "เพิ่มรายการฟาร์ม";
+
+  $("saveBtn").textContent = "＋ บันทึกรายการ";
+
+}
+
+$("clearBtn").addEventListener("click",clearForm);
+
+// ========================================
+// SAVE DATA
+// ========================================
+
+$("saveBtn").addEventListener("click", async () => {
 
   const user = auth.currentUser;
 
-  if (!user || user.uid !== "UREfibzuwRhDPaqsyGGOaMuIHN73") {
+  if(!isAdmin(user)) {
+
     alert("ไม่มีสิทธิ์ Admin");
+
     return;
+
   }
 
-  let j = {};
+  const data = getFormData();
 
-  fields.forEach(k => {
-    j[k] = $(k).value.trim();
-  });
+  if(!data.id || !data.character) {
 
-  if (!j.id || !j.character) {
     alert("กรุณากรอกรหัสงานและชื่อตัวละคร");
+
     return;
+
   }
 
-  if (jobs.some(x =>
-    x.id === j.id && x._key !== editKey
+  if(data.level !== "-" && (
+    !Number.isFinite(data.level) || data.level < 0
   )) {
-    alert("รหัสงานนี้มีแล้ว");
+
+    alert("กรุณากรอกเลเวลให้ถูกต้อง");
+
     return;
+
   }
 
-  j.level = j.level === "" ? "-" : Number(j.level);
-  j.updatedAt = stamp();
+  const duplicate = jobs.some(job =>
+    job.id === data.id && job._key !== editingKey
+  );
+
+  if(duplicate) {
+
+    alert("รหัสงานนี้มีอยู่แล้ว");
+
+    return;
+
+  }
+
+  const btn = $("saveBtn");
+
+  const originalText = editingKey
+    ? "บันทึกการแก้ไข"
+    : "＋ บันทึกรายการ";
+
+  setLoading(btn,true,originalText);
 
   try {
-    if (editKey) {
-      await jobsRef.child(editKey).update(j);
-      $("saveMsg").textContent = "แก้ไขข้อมูลสำเร็จ";
+
+    if(editingKey) {
+
+      await jobsRef.child(editingKey).update(data);
+
+      showMessage("saveMessage","แก้ไขข้อมูลสำเร็จ");
+
     } else {
-      await jobsRef.push(j);
-      $("saveMsg").textContent = "เพิ่มข้อมูลสำเร็จ";
+
+      await jobsRef.push(data);
+
+      showMessage("saveMessage","เพิ่มข้อมูลสำเร็จ");
+
     }
 
     clearForm();
 
-  } catch (error) {
-    $("saveMsg").textContent = error.message;
+  } catch(error) {
+
+    showMessage("saveMessage","บันทึกไม่สำเร็จ: " + error.message);
+
+  } finally {
+
+    setLoading(btn,false,editingKey
+      ? "บันทึกการแก้ไข"
+      : "＋ บันทึกรายการ");
+
   }
-};
 
-// โหลดข้อมูลเพื่อแก้ไข
+});
+
+// ========================================
+// EDIT
+// ========================================
+
 window.editJob = key => {
-  const j = jobs.find(x => x._key === key);
 
-  if (!j) return;
+  const job = jobs.find(item => item._key === key);
 
-  fields.forEach(k => {
-    $(k).value = j[k] ?? "";
-  });
+  if(!job) return;
 
-  editKey = key;
-  $("save").textContent = "บันทึกการแก้ไข";
+  $("jobId").value = job.id || "";
+
+  $("customer").value = job.customer || "";
+
+  $("character").value = job.character || "";
+
+  $("level").value =
+    job.level === "-" ? "" : (job.level ?? "");
+
+  $("jobStatus").value = job.status || "กำลังฟาร์ม";
+
+  $("farm").value = job.farm || "";
+
+  $("progress").value = job.progress || "";
+
+  $("note").value = job.note || "";
+
+  editingKey = key;
+
+  $("formTitle").textContent = "แก้ไขรายการฟาร์ม";
+
+  $("saveBtn").textContent = "บันทึกการแก้ไข";
 
   window.scrollTo({
-    top: 0,
-    behavior: "smooth"
+    top:0,
+    behavior:"smooth"
   });
+
 };
 
-// ลบข้อมูล
-window.deleteJob = async key => {
-  const user = auth.currentUser;
+// ========================================
+// DELETE
+// ========================================
 
-  if (!user || user.uid !== "UREfibzuwRhDPaqsyGGOaMuIHN73") {
+window.deleteJob = async key => {
+
+  if(!isAdmin(auth.currentUser)) {
+
     alert("ไม่มีสิทธิ์ Admin");
+
     return;
+
   }
 
-  if (!confirm("ยืนยันการลบรายการนี้?")) return;
+  const job = jobs.find(item => item._key === key);
+
+  if(!job) return;
+
+  if(!confirm(
+    "ต้องการลบรายการ " + job.id + " ใช่หรือไม่?"
+  )) return;
 
   try {
+
     await jobsRef.child(key).remove();
-    $("saveMsg").textContent = "ลบรายการสำเร็จ";
-  } catch (error) {
-    $("saveMsg").textContent = error.message;
+
+    showMessage("saveMessage","ลบข้อมูลสำเร็จ");
+
+    if(editingKey === key) clearForm();
+
+  } catch(error) {
+
+    showMessage("saveMessage","ลบไม่สำเร็จ: " + error.message);
+
   }
+
 };
 
-$("clear").onclick = clearForm;
+// ========================================
+// SEARCH + RENDER
+// ========================================
+
+$("search").addEventListener("input",renderJobs);
+
+function renderJobs() {
+
+  const query = $("search").value.trim().toLowerCase();
+
+  const filtered = jobs.filter(job => {
+
+    return [
+      job.id,
+      job.customer,
+      job.character,
+      job.farm,
+      job.status
+    ].join(" ").toLowerCase().includes(query);
+
+  });
+
+  $("totalCount").textContent = jobs.length;
+
+  $("activeCount").textContent =
+    jobs.filter(job =>
+      ["กำลังฟาร์ม","กำลังดำเนินการ"].includes(job.status)
+    ).length;
+
+  $("doneCount").textContent =
+    jobs.filter(job => job.status === "เสร็จสิ้น").length;
+
+  if(!filtered.length) {
+
+    $("jobList").innerHTML =
+      '<div class="empty">ไม่พบรายการฟาร์ม</div>';
+
+    return;
+
+  }
+
+  $("jobList").innerHTML = filtered.map(job => `
+
+    <div class="job">
+
+      <div class="job-info">
+
+        <h3>${escapeHTML(job.character || "ไม่ระบุชื่อตัวละคร")}</h3>
+
+        <span class="badge">
+          ${escapeHTML(job.status || "ไม่ระบุสถานะ")}
+        </span>
+
+        <p>รหัสงาน: ${escapeHTML(job.id)}</p>
+
+        <p>ลูกค้า: ${escapeHTML(job.customer || "-")}</p>
+
+        <p>Level: ${escapeHTML(job.level ?? "-")}</p>
+
+        <p>กำลังฟาร์ม: ${escapeHTML(job.farm || "-")}</p>
+
+        <p>ความคืบหน้า: ${escapeHTML(job.progress || "-")}</p>
+
+        <p>อัปเดต: ${escapeHTML(job.updatedAt || "-")}</p>
+
+      </div>
+
+      <div class="job-actions">
+
+        <button class="btn secondary"
+          onclick="editJob('${escapeHTML(job._key)}')">
+          แก้ไข
+        </button>
+
+        <button class="btn danger"
+          onclick="deleteJob('${escapeHTML(job._key)}')">
+          ลบ
+        </button>
+
+      </div>
+
+    </div>
+
+  `).join("");
+
+}
+
 </script>
+
+</body>
+</html>
