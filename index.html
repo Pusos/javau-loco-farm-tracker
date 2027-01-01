@@ -1,572 +1,191 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100b19">
-<title>JAVAU LOCO FARM TRACKER</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f7fb">
+<title>JAVAU LOCO | Farm Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:#0c0912;
-  --panel:#181321;
-  --panel2:#21182e;
-  --orange:#ff8b35;
-  --purple:#a855f7;
-  --text:#f8f5ff;
-  --muted:#aaa0b8;
-  --border:#332541;
-}
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  font-family:'Kanit',sans-serif;
-  background:
-    radial-gradient(ellipse at 80% 0%,#48205c55,transparent 40%),
-    radial-gradient(ellipse at 0% 60%,#a54a1920,transparent 40%),
-    var(--bg);
-  color:var(--text);
-  min-height:100vh;
-}
-a { color:inherit;text-decoration:none; }
-button,input,select { font-family:inherit; }
-
-.navbar {
-  height:75px;
-  padding:0 7%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid var(--border);
-  background:#100b19eF;
-  position:sticky;
-  top:0;
-  z-index:10;
-  backdrop-filter:blur(15px);
-}
-.logo {
-  font-size:21px;
-  font-weight:800;
-  letter-spacing:1px;
-}
-.logo span { color:var(--orange); }
-.logo small {
-  display:block;
-  font-size:10px;
-  letter-spacing:3px;
-  color:var(--muted);
-  font-weight:400;
-}
-.contact {
-  background:linear-gradient(120deg,#9333ea,#6d28d9);
-  padding:10px 20px;
-  border-radius:10px;
-  font-size:13px;
-  font-weight:600;
-  transition:.2s;
-}
-.contact:hover { transform:translateY(-2px); }
-
-.hero {
-  padding:65px 7% 45px;
-  text-align:center;
-  position:relative;
-}
-.hero-tag {
-  display:inline-block;
-  color:var(--orange);
-  border:1px solid #ff8b3555;
-  background:#ff8b3510;
-  padding:6px 16px;
-  border-radius:30px;
-  font-size:12px;
-  letter-spacing:2px;
-}
-.hero h1 {
-  font-size:clamp(30px,5vw,55px);
-  line-height:1.2;
-  margin:20px 0 10px;
-  font-weight:800;
-}
-.hero h1 span {
-  background:linear-gradient(90deg,#ffad53,#c084fc);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-.hero p { color:var(--muted);margin:0; }
-
-.container {
-  width:86%;
-  max-width:1250px;
-  margin:auto;
-  padding-bottom:60px;
-}
-.section-title {
-  font-size:22px;
-  font-weight:700;
-  margin:30px 0 20px;
-}
-.section-title span { color:var(--orange); }
-
-.stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-}
-.stat {
-  background:linear-gradient(145deg,#21182e,#17111f);
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:23px;
-  position:relative;
-  overflow:hidden;
-  transition:.25s;
-}
-.stat:hover {
-  transform:translateY(-4px);
-  border-color:#a855f766;
-}
-.stat small { color:var(--muted); }
-.stat h2 {
-  font-size:35px;
-  margin:7px 0 0;
-}
-.stat .symbol {
-  position:absolute;
-  right:20px;
-  top:20px;
-  font-size:28px;
-  opacity:.7;
-}
-.stat:nth-child(1) h2 {color:#ffad53;}
-.stat:nth-child(2) h2 {color:#c084fc;}
-.stat:nth-child(3) h2 {color:#4ade80;}
-
-.toolbar {
-  display:flex;
-  gap:12px;
-  margin-bottom:22px;
-}
-.search-wrap { flex:1; }
-.search-wrap input,select {
-  width:100%;
-  padding:13px 16px;
-  background:#191321;
-  color:white;
-  border:1px solid var(--border);
-  border-radius:11px;
-  outline:none;
-  font-size:14px;
-}
-.search-wrap input:focus,select:focus {
-  border-color:var(--purple);
-}
-select { width:210px; }
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:18px;
-}
-.job {
-  background:linear-gradient(145deg,#21182e,#17111f);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:22px;
-  animation:show .35s ease both;
-  transition:.25s;
-}
-.job:hover {
-  transform:translateY(-3px);
-  border-color:#a855f766;
-}
-@keyframes show {
-  from {opacity:0;transform:translateY(10px)}
-  to {opacity:1;transform:translateY(0)}
-}
-.job-head {
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  align-items:flex-start;
-  margin-bottom:20px;
-}
-.job-id {
-  color:var(--orange);
-  font-size:12px;
-  font-weight:600;
-}
-.job-name {
-  font-size:19px;
-  font-weight:700;
-  margin-top:4px;
-}
-.customer {
-  font-size:12px;
-  color:var(--muted);
-}
-.badge {
-  padding:6px 11px;
-  border-radius:8px;
-  font-size:11px;
-  white-space:nowrap;
-  background:#ffffff12;
-  color:#ddd;
-}
-.badge.done {background:#14532d;color:#86efac;}
-.badge.pause {background:#713f12;color:#fcd34d;}
-.badge.issue {background:#7f1d1d;color:#fca5a5;}
-.badge.work {background:#4c1d95;color:#d8b4fe;}
-
-.details {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-}
-.detail {
-  background:#0e0a15;
-  border:1px solid #30223c;
-  border-radius:10px;
-  padding:12px;
-}
-.detail small {
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-}
-.detail b { font-size:16px; }
-
-.label {
-  color:var(--muted);
-  font-size:12px;
-  margin-top:17px;
-  margin-bottom:6px;
-}
-.value {font-size:14px;}
-.note {
-  background:#0e0a15;
-  border-radius:9px;
-  padding:12px;
-  font-size:13px;
-  color:#d9cde8;
-  min-height:42px;
-}
-.updated {
-  color:#8e819d;
-  font-size:11px;
-  margin-top:15px;
-}
-
-.empty {
-  grid-column:1/-1;
-  text-align:center;
-  background:var(--panel);
-  border:1px dashed var(--border);
-  border-radius:15px;
-  padding:45px 15px;
-  color:var(--muted);
-}
-.loading {
-  color:#c084fc;
-}
-.error {color:#fca5a5;}
-
-.footer {
-  border-top:1px solid var(--border);
-  text-align:center;
-  padding:35px 15px;
-  color:var(--muted);
-  font-size:12px;
-}
-.footer strong {color:var(--orange);}
-
-@media(max-width:700px) {
-  .navbar {padding:0 5%;height:65px;}
-  .logo {font-size:16px;}
-  .contact {padding:8px 12px;font-size:11px;}
-  .hero {padding:45px 5% 30px;}
-  .container {width:90%;}
-  .stats {gap:8px;}
-  .stat {padding:14px 10px;}
-  .stat h2 {font-size:26px;}
-  .stat small {font-size:10px;}
-  .stat .symbol {display:none;}
-  .toolbar {flex-direction:column;}
-  select {width:100%;}
-  .grid {grid-template-columns:1fr;}
-  .job {padding:17px;}
-}
+:root{color-scheme:light;--bg:#f5f6fa;--surface:#fff;--surface2:#f8f9fc;--text:#202331;--muted:#7c8191;--line:#e8eaf0;--accent:#7662c8;--accent-soft:#f0edfb;--green:#21865b;--green-bg:#e8f6ef;--amber:#a66a17;--amber-bg:#fff5e5;--red:#b64d58;--red-bg:#fff0f1;--shadow:0 12px 36px rgba(32,35,49,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:'Prompt',sans-serif;min-height:100vh}body.dark{color-scheme:dark;--bg:#111318;--surface:#191c24;--surface2:#20242e;--text:#f1f2f6;--muted:#a0a5b3;--line:#2c303b;--accent:#aa98ed;--accent-soft:#2a2540;--green-bg:#19372c;--amber-bg:#3a2d19;--red-bg:#3b2227;--shadow:0 12px 36px rgba(0,0,0,.18)}
+button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.topbar{height:72px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5%,calc((100% - 1160px)/2));position:sticky;top:0;z-index:5}.brand{font-weight:700;letter-spacing:.4px;font-size:18px}.brand span{color:var(--accent)}.brand small{display:block;font-size:10px;letter-spacing:2.2px;color:var(--muted);font-weight:400}.top-actions{display:flex;gap:8px;align-items:center}.icon-btn,.support-btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:11px;padding:9px 12px;font-size:12px}.support-btn{background:var(--text);color:var(--surface);border-color:var(--text)}.wrap{max-width:1050px;width:90%;margin:0 auto}.hero{padding:56px 0 26px;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:7px 13px;font-size:11px;font-weight:600;letter-spacing:1px}.hero h1{font-size:clamp(29px,5vw,46px);line-height:1.2;margin:17px 0 8px;letter-spacing:-1px}.hero h1 span{color:var(--accent)}.hero p{color:var(--muted);margin:0;font-size:14px}.login-card{max-width:440px;margin:25px auto 70px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow)}.login-card h2{margin:0 0 5px;font-size:21px}.sub{color:var(--muted);font-size:13px;margin:0 0 22px}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:12px;color:var(--muted);font-weight:500}.field input{width:100%;border:1px solid var(--line);border-radius:11px;background:var(--surface2);padding:13px 14px;color:var(--text);outline:none}.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent)}.primary{width:100%;border:0;border-radius:11px;padding:13px 16px;background:var(--accent);color:white;font-weight:600;margin-top:8px;transition:transform .18s,opacity .18s}.primary:active{transform:scale(.985)}.primary:disabled{opacity:.55;cursor:wait}.hint{font-size:11px;color:var(--muted);line-height:1.7;margin:14px 0 0}.error{color:var(--red);font-size:12px;min-height:18px;margin-top:10px}.dashboard{padding:24px 0 60px}.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:10px 0 22px}.welcome h2{font-size:25px;margin:0}.welcome p{margin:4px 0 0;color:var(--muted);font-size:13px}.live{font-size:11px;color:var(--green);background:var(--green-bg);border-radius:30px;padding:7px 11px;white-space:nowrap}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:var(--shadow);min-width:0}.metric-label{font-size:11px;color:var(--muted)}.metric-value{font-size:25px;font-weight:700;margin-top:4px;overflow-wrap:anywhere}.metric-foot{font-size:11px;color:var(--muted);margin-top:3px}.main-card{margin-top:15px;padding:23px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.section-head h3{font-size:16px;margin:0}.status{font-size:11px;border-radius:30px;padding:6px 10px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}.status.done{background:var(--green-bg);color:var(--green)}.status.pause{background:var(--amber-bg);color:var(--amber)}.status.issue{background:var(--red-bg);color:var(--red)}.progress-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0}.progress-top strong{font-size:13px}.progress-top span{font-size:12px;color:var(--accent);font-weight:600}.track{height:9px;background:var(--line);border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:var(--accent);border-radius:20px;transition:width .65s cubic-bezier(.2,.7,.2,1)}.level-row{display:flex;justify-content:space-between;margin-top:9px;color:var(--muted);font-size:11px}.details{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}.detail{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px}.detail small{display:block;color:var(--muted);font-size:10px}.detail strong{display:block;font-size:14px;margin-top:3px;overflow-wrap:anywhere}.timeline{display:grid;gap:0}.timeline-item{display:grid;grid-template-columns:22px 1fr;gap:10px;position:relative;padding:0 0 17px}.timeline-item:not(:last-child):before{content:"";position:absolute;left:8px;top:16px;bottom:0;width:1px;background:var(--line)}.dot{width:17px;height:17px;border-radius:50%;background:var(--accent-soft);border:4px solid var(--accent);z-index:1}.timeline-item strong{font-size:12px}.timeline-item small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.note{background:var(--surface2);border:1px solid var(--line);padding:13px;border-radius:12px;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.footer{text-align:center;color:var(--muted);font-size:11px;padding:28px 12px;border-top:1px solid var(--line)}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--text);color:var(--surface);padding:11px 16px;border-radius:12px;font-size:12px;z-index:20;transition:.22s;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}.skeleton{background:linear-gradient(90deg,var(--surface2),var(--line),var(--surface2));background-size:200% 100%;animation:shine 1.2s linear infinite;border-radius:10px;height:14px}@keyframes shine{to{background-position:-200% 0}}.celebrate{animation:celebrate .55s ease}@keyframes celebrate{0%{transform:scale(.985)}55%{transform:scale(1.015)}100%{transform:scale(1)}}.hidden{display:none!important}.reduce *,body.reduce *{animation:none!important;transition:none!important;scroll-behavior:auto!important}@media(max-width:680px){.topbar{height:64px;padding:0 5%}.brand{font-size:16px}.support-btn{padding:8px 10px}.hero{padding:39px 0 18px}.wrap{width:91%}.login-card{padding:22px;margin-top:18px}.grid{grid-template-columns:1fr 1fr;gap:9px}.card{padding:14px}.metric-value{font-size:21px}.grid .card:last-child{grid-column:1/-1}.main-card{padding:17px}.welcome{align-items:flex-start;flex-direction:column}.welcome h2{font-size:22px}.details{gap:8px}.detail{padding:11px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-
 <body>
-
-<header class="navbar">
-  <div class="logo">
-    JAVAU <span>LOCO</span>
-    <small>FARM TRACKER</small>
+<header class="topbar">
+  <a class="brand" href="./">JAVAU <span>LOCO</span><small>FARM TRACKER</small></a>
+  <div class="top-actions">
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="เปลี่ยนธีม">◐ ธีม</button>
+    <button class="icon-btn" id="performanceBtn" type="button">⚡ ประหยัด</button>
+    <a class="support-btn" href="https://www.facebook.com/share/1FSfuTGRxm/?mibextid=wwXIfr" target="_blank" rel="noopener">ติดต่อทีมงาน ↗</a>
   </div>
-  <a class="contact"
-     href="https://www.facebook.com/share/1FSfuTGRxm/?mibextid=wwXIfr"
-     target="_blank" rel="noopener">
-     CONTACT US ↗
-  </a>
 </header>
-
-<section class="hero">
-  <div class="hero-tag">✦ PREMIUM FARMING SERVICE ✦</div>
-  <h1>JAVAU LOCO <span>FARM TRACKER</span></h1>
-  <p>ระบบติดตามสถานะการฟาร์ม Blox Fruits แบบเรียลไทม์</p>
-</section>
-
-<main class="container">
-
-  <div class="section-title">
-    FARM <span>DASHBOARD</span>
-  </div>
-
-  <section class="stats">
-
-    <div class="stat">
-      <div class="symbol">📋</div>
-      <small>รายการฟาร์มทั้งหมด</small>
-      <h2 id="total">0</h2>
-    </div>
-
-    <div class="stat">
-      <div class="symbol">⚔️</div>
-      <small>กำลังดำเนินการ</small>
-      <h2 id="active">0</h2>
-    </div>
-
-    <div class="stat">
-      <div class="symbol">✓</div>
-      <small>งานเสร็จสิ้น</small>
-      <h2 id="done">0</h2>
-    </div>
-
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">✦ PREMIUM FARMING SERVICE</div>
+    <h1>Track your <span>progress.</span></h1>
+    <p>พื้นที่ติดตามความคืบหน้าการฟาร์มส่วนตัวของคุณ</p>
   </section>
 
-  <div class="section-title">
-    FARM <span>ACTIVITY</span>
-  </div>
+  <section class="login-card" id="loginPanel">
+    <h2>เข้าสู่พื้นที่ของคุณ</h2>
+    <p class="sub">กรอกชื่อ Roblox และรหัสติดตามที่ได้รับจากทีมงาน</p>
+    <form id="loginForm">
+      <div class="field"><label for="username">ROBLOX USERNAME</label><input id="username" name="username" autocomplete="username" maxlength="32" placeholder="ชื่อผู้เล่น Roblox" required></div>
+      <div class="field"><label for="trackingCode">PERSONAL TRACKING CODE</label><input id="trackingCode" name="trackingCode" autocomplete="one-time-code" maxlength="24" placeholder="รหัสติดตามจากทีมงาน" required></div>
+      <button class="primary" id="loginBtn" type="submit">เปิด Dashboard ของฉัน</button>
+      <div class="error" id="loginError" role="alert"></div>
+    </form>
+    <p class="hint">รหัสติดตามเป็นรหัสเฉพาะที่ JAVAU LOCO ออกให้ ไม่ใช่รหัสผ่าน Roblox หากยังไม่มีรหัส กรุณาติดต่อทีมงาน</p>
+  </section>
 
-  <section class="toolbar">
-
-    <div class="search-wrap">
-      <input
-        type="search"
-        id="search"
-        placeholder="🔎 ค้นหารหัสงาน ชื่อลูกค้า หรือตัวละคร..."
-      >
+  <section class="dashboard hidden" id="dashboard">
+    <div class="welcome">
+      <div><div class="eyebrow">PERSONAL FARMING SPACE</div><h2 id="welcomeTitle">สวัสดี</h2><p id="welcomeSub">ข้อมูลออเดอร์ของคุณ</p></div>
+      <div class="top-actions"><span class="live">● LIVE DATABASE</span><button class="icon-btn" id="logoutBtn" type="button">ออกจากหน้า</button></div>
     </div>
-
-    <select id="filter">
-      <option value="">ทุกสถานะ</option>
-      <option value="กำลังดำเนินการ">กำลังดำเนินการ</option>
-      <option value="กำลังฟาร์ม">กำลังฟาร์ม</option>
-      <option value="เสร็จสิ้น">เสร็จสิ้น</option>
-      <option value="พักชั่วคราว">พักชั่วคราว</option>
-      <option value="มีปัญหา">มีปัญหา</option>
-    </select>
-
+    <div class="grid">
+      <article class="card"><div class="metric-label">CURRENT LEVEL</div><div class="metric-value" id="currentLevel">—</div><div class="metric-foot">เลเวลปัจจุบัน</div></article>
+      <article class="card"><div class="metric-label">START LEVEL</div><div class="metric-value" id="startLevel">—</div><div class="metric-foot">เลเวลเริ่มต้น</div></article>
+      <article class="card"><div class="metric-label">TARGET LEVEL</div><div class="metric-value" id="targetLevel">—</div><div class="metric-foot">เลเวลเป้าหมาย</div></article>
+    </div>
+    <article class="card main-card" id="progressCard">
+      <div class="section-head"><h3>ความคืบหน้าการฟาร์ม</h3><span class="status" id="statusBadge">กำลังตรวจสอบ</span></div>
+      <div class="progress-top"><strong id="levelCompare">—</strong><span id="progressPercent">0%</span></div>
+      <div class="track"><div class="fill" id="progressFill"></div></div>
+      <div class="level-row"><span id="progressStart">เริ่มต้น —</span><span id="progressTarget">เป้าหมาย —</span></div>
+      <div class="details">
+        <div class="detail"><small>ROBLOX USERNAME</small><strong id="robloxName">—</strong></div>
+        <div class="detail"><small>ORDER ID</small><strong id="orderId">—</strong></div>
+        <div class="detail"><small>กำลังดำเนินการ</small><strong id="farmName">—</strong></div>
+        <div class="detail"><small>อัปเดตล่าสุด</small><strong id="updatedAt">—</strong></div>
+      </div>
+    </article>
+    <article class="card main-card">
+      <div class="section-head"><h3>Farming Timeline</h3><span class="metric-label">ประวัติความคืบหน้า</span></div>
+      <div class="timeline" id="timeline"><div class="skeleton"></div></div>
+    </article>
+    <article class="card main-card">
+      <div class="section-head"><h3>ข้อความจากทีมงาน</h3></div>
+      <div class="note" id="customerNote">ยังไม่มีข้อความจากทีมงาน</div>
+    </article>
   </section>
-
-  <section class="grid" id="cards">
-    <div class="empty loading">กำลังเชื่อมต่อ Firebase...</div>
-  </section>
-
 </main>
-
-<footer class="footer">
-  <strong>JAVAU LOCO FARM TRACKER</strong>
-  <p>© 2026 JAVAU LOCO | All Rights Reserved</p>
-  <p>Powered by Firebase Realtime Database</p>
-</footer>
-
+<footer class="footer"><strong>JAVAU LOCO FARM TRACKER</strong><br>© 2027 JAVAU LOCO · Premium Customer Portal</footer>
+<div class="toast" id="toast" role="status"></div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-
 <script>
-document.addEventListener("DOMContentLoaded", () => {
-
+(() => {
+  "use strict";
   const firebaseConfig = {
-    apiKey: "AIzaSyCP-cO81iLcF_tse25di-99PBZTAkX1OGc",
-    authDomain: "javau-loco-farm-tracker.firebaseapp.com",
-    databaseURL: "https://javau-loco-farm-tracker-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "javau-loco-farm-tracker",
-    storageBucket: "javau-loco-farm-tracker.firebasestorage.app",
-    messagingSenderId: "871392799990",
-    appId: "1:871392799990:web:516ebd45f1af120432d0d7",
-    measurementId: "G-010NE6GHSP"
+    apiKey:"AIzaSyCP-cO81iLcF_tse25di-99PBZTAkX1OGc",
+    authDomain:"javau-loco-farm-tracker.firebaseapp.com",
+    databaseURL:"https://javau-loco-farm-tracker-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId:"javau-loco-farm-tracker",
+    storageBucket:"javau-loco-farm-tracker.firebasestorage.app",
+    messagingSenderId:"871392799990",
+    appId:"1:871392799990:web:516ebd45f1af120432d0d7",
+    measurementId:"G-010NE6GHSP"
   };
-
   const $ = id => document.getElementById(id);
-
-  let jobs = [];
-
-  function esc(v) {
-    return String(v ?? "").replace(/[&<>"']/g, c => ({
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#39;"
-    }[c]));
+  let db, currentRef = null, previousUpdatedAt = null, previousStatus = null, toastTimer;
+  const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const normalize = value => String(value || "").trim().toLowerCase();
+  async function lookupKey(username,code) {
+    if (!crypto.subtle) throw new Error("เบราว์เซอร์นี้ไม่รองรับการเข้ารหัส กรุณาเปิดผ่าน HTTPS");
+    const bytes = new TextEncoder().encode(normalize(username)+":"+String(code).trim().toUpperCase());
+    const digest = await crypto.subtle.digest("SHA-256",bytes);
+    return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");
   }
-
-  function badge(s) {
-    const c =
-      s === "เสร็จสิ้น" ? "done" :
-      s === "พักชั่วคราว" ? "pause" :
-      s === "มีปัญหา" ? "issue" :
-      ["กำลังดำเนินการ","กำลังฟาร์ม"].includes(s) ? "work" : "";
-
-    return `<span class="badge ${c}">
-      ${esc(s || "ไม่ระบุสถานะ")}
-    </span>`;
+  function showToast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2800);}
+  function formatDate(value){if(!value)return "—";const d=new Date(value);return Number.isNaN(d.getTime())?String(value):d.toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"});}
+  function setStatus(status){
+    const el=$("statusBadge");el.textContent=status||"ไม่ระบุสถานะ";el.className="status";
+    if(status==="เสร็จสิ้น")el.classList.add("done");else if(status==="พักชั่วคราว")el.classList.add("pause");else if(status==="มีปัญหา")el.classList.add("issue");
   }
-
-  function render() {
-
-    const q = $("search").value.trim().toLowerCase();
-    const f = $("filter").value;
-
-    const list = jobs.filter(j =>
-      (!f || j.status === f) &&
-      [
-        j.id,
-        j.customer,
-        j.character,
-        j.farm
-      ].join(" ").toLowerCase().includes(q)
-    );
-
-    $("total").textContent = jobs.length;
-
-    $("active").textContent = jobs.filter(j =>
-      ["กำลังฟาร์ม","กำลังดำเนินการ"].includes(j.status)
-    ).length;
-
-    $("done").textContent =
-      jobs.filter(j => j.status === "เสร็จสิ้น").length;
-
-    $("cards").innerHTML = list.length
-      ? list.map(j => `
-        <article class="job">
-
-          <div class="job-head">
-            <div>
-              <div class="job-id">${esc(j.id || "")}</div>
-              <div class="job-name">
-                ${esc(j.character || "ไม่ระบุชื่อตัวละคร")}
-              </div>
-              <div class="customer">
-                ลูกค้า: ${esc(j.customer || "-")}
-              </div>
-            </div>
-
-            ${badge(j.status)}
-          </div>
-
-          <div class="details">
-
-            <div class="detail">
-              <small>LEVEL ปัจจุบัน</small>
-              <b>${esc(j.level ?? "-")}</b>
-            </div>
-
-            <div class="detail">
-              <small>กำลังฟาร์ม</small>
-              <b>${esc(j.farm || "-")}</b>
-            </div>
-
-          </div>
-
-          <div class="label">ความคืบหน้า</div>
-          <div class="value">
-            ${esc(j.progress || "ยังไม่มีข้อมูล")}
-          </div>
-
-          <div class="label">หมายเหตุจากผู้ดูแล</div>
-          <div class="note">
-            📝 ${esc(j.note || "ไม่มีหมายเหตุ")}
-          </div>
-
-          <div class="updated">
-            อัปเดตล่าสุด: ${esc(j.updatedAt || "-")}
-          </div>
-
-        </article>
-      `).join("")
-      : '<div class="empty">ไม่พบรายการที่ค้นหา</div>';
-
+  function renderTimeline(items){
+    const list=Array.isArray(items)?items.slice().reverse():[];
+    $("timeline").innerHTML=list.length?list.slice(0,12).map(item=>`<div class="timeline-item"><span class="dot"></span><div><strong>${esc(item.title||"อัปเดตออเดอร์")}</strong><small>${esc(item.detail||"")} · ${esc(formatDate(item.at))}</small></div></div>`).join(""):'<div class="metric-foot">ยังไม่มีประวัติการอัปเดต</div>';
   }
-
-  $("search").addEventListener("input", render);
-  $("filter").addEventListener("change", render);
-
-  try {
-
-    if (!window.firebase) {
-      throw new Error("ไม่สามารถโหลด Firebase SDK ได้");
+  function render(job){
+    const current=Number(job.level), start=Number(job.startLevel ?? job.level), target=Number(job.targetLevel);
+    const valid=[current,start,target].every(Number.isFinite);
+    let pct=0;
+    if(valid && target>start)pct=Math.max(0,Math.min(100,((current-start)/(target-start))*100));
+    else if(job.status==="เสร็จสิ้น")pct=100;
+    $("currentLevel").textContent=job.level ?? "—";
+    $("startLevel").textContent=job.startLevel ?? job.level ?? "—";
+    $("targetLevel").textContent=job.targetLevel ?? "—";
+    $("levelCompare").textContent=`${job.level ?? "—"} / ${job.targetLevel ?? "—"} LEVEL`;
+    $("progressPercent").textContent=job.progressPercent!=null?`${Math.max(0,Math.min(100,Number(job.progressPercent)||0))}%`:`${Math.round(pct)}%`;
+    $("progressFill").style.width=$("progressPercent").textContent;
+    $("progressStart").textContent=`เริ่มต้น ${job.startLevel ?? job.level ?? "—"}`;
+    $("progressTarget").textContent=`เป้าหมาย ${job.targetLevel ?? "—"}`;
+    $("robloxName").textContent=job.robloxUsername||job.character||"—";
+    $("orderId").textContent=job.id||"—";
+    $("farmName").textContent=job.farm||"—";
+    $("updatedAt").textContent=formatDate(job.updatedAt);
+    $("customerNote").textContent=job.customerNote ?? job.note ?? "ยังไม่มีข้อความจากทีมงาน";
+    $("welcomeTitle").textContent=`สวัสดี, ${job.robloxUsername||job.character||"Player"}`;
+    $("welcomeSub").textContent=`ออเดอร์ ${job.id||"—"} · ข้อมูลของคุณเท่านั้น`;
+    setStatus(job.status);
+    renderTimeline(job.timeline);
+    if(job.updatedAt && previousUpdatedAt && job.updatedAt!==previousUpdatedAt){
+      showToast("ออเดอร์ของคุณมีการอัปเดตแล้ว");
+      if("Notification" in window && Notification.permission==="granted")new Notification("JAVAU LOCO · มีการอัปเดต",{body:`${job.status||"อัปเดตข้อมูล"} · Level ${job.level??"—"}`});
     }
-
-    if (!firebase.apps.length) {
-      firebase.initializeApp(firebaseConfig);
+    if(job.status==="เสร็จสิ้น" && previousStatus!=="เสร็จสิ้น"){
+      $("progressCard").classList.remove("celebrate");void $("progressCard").offsetWidth;$("progressCard").classList.add("celebrate");showToast("ออเดอร์ของคุณเสร็จสิ้นแล้ว 🎉");
     }
-
-    const db = firebase.database();
-
-    $("cards").innerHTML =
-      '<div class="empty loading">กำลังโหลดรายการฟาร์ม...</div>';
-
-    db.ref("farmData/jobs").on("value", snapshot => {
-
-      const data = snapshot.val() || {};
-
-      jobs = Object.entries(data)
-        .filter(([key,value]) =>
-          value && typeof value === "object"
-        )
-        .map(([key,value]) => ({
-          ...value,
-          _key:key
-        }));
-
-      render();
-
-    }, error => {
-
-      console.error("Firebase Error:", error);
-
-      $("cards").innerHTML =
-        `<div class="empty error">
-          โหลดข้อมูลไม่สำเร็จ<br>
-          ${esc(error.message)}
-        </div>`;
-
-    });
-
-  } catch(error) {
-
-    console.error("Application Error:", error);
-
-    $("cards").innerHTML =
-      `<div class="empty error">
-        เกิดข้อผิดพลาด<br>
-        ${esc(error.message)}
-      </div>`;
-
+    previousUpdatedAt=job.updatedAt||null;previousStatus=job.status||null;
   }
-
-});
+  async function login(event){
+    event.preventDefault();const username=$("username").value.trim(),code=$("trackingCode").value.trim();
+    if(!username||!code){$("loginError").textContent="กรุณากรอกชื่อ Roblox และรหัสติดตาม";return;}
+    const btn=$("loginBtn");btn.disabled=true;btn.textContent="กำลังตรวจสอบ...";
+    $("loginError").textContent="";
+    try{
+      const key=await lookupKey(username,code);
+      const ref=db.ref("customerOrders/"+key);
+      const snap=await ref.once("value");
+      if(!snap.exists()){throw new Error("ไม่พบข้อมูล กรุณาตรวจสอบชื่อ Roblox และรหัสติดตาม");}
+      const job=snap.val();
+      if(normalize(job.robloxUsername)!==normalize(username))throw new Error("ข้อมูลเข้าสู่ระบบไม่ตรงกัน");
+      $("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");
+      previousUpdatedAt=null;previousStatus=null;render(job);
+      currentRef=ref;
+      currentRef.on("value",s=>{if(s.exists())render(s.val());else logout();},err=>showToast("เชื่อมต่อข้อมูลไม่สำเร็จ"));
+      if("Notification" in window && Notification.permission==="default"){
+        // ขอสิทธิ์เฉพาะหลังผู้ใช้กดเข้าสู่ระบบ
+        Notification.requestPermission().catch(()=>{});
+      }
+    }catch(error){$("loginError").textContent=error.message||"เข้าสู่ระบบไม่สำเร็จ";}
+    finally{btn.disabled=false;btn.textContent="เปิด Dashboard ของฉัน";}
+  }
+  function logout(){
+    if(currentRef){currentRef.off();currentRef=null;}
+    $("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden");
+    $("trackingCode").value="";previousUpdatedAt=null;previousStatus=null;
+  }
+  function applyPrefs(){
+    const theme=localStorage.getItem("javau-theme")||"light";
+    document.body.classList.toggle("dark",theme==="dark");
+    const reduce=localStorage.getItem("javau-performance")==="on"||window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.body.classList.toggle("reduce",reduce);
+    $("themeBtn").textContent=theme==="dark"?"☀ Light":"◐ Dark";
+    $("performanceBtn").textContent=reduce?"⚡ ประหยัด: เปิด":"⚡ ประหยัด: ปิด";
+  }
+  $("themeBtn").addEventListener("click",()=>{localStorage.setItem("javau-theme",(localStorage.getItem("javau-theme")||"light")==="light"?"dark":"light");applyPrefs();});
+  $("performanceBtn").addEventListener("click",()=>{localStorage.setItem("javau-performance",localStorage.getItem("javau-performance")==="on"?"off":"on");applyPrefs();});
+  $("loginForm").addEventListener("submit",login);$("logoutBtn").addEventListener("click",logout);
+  try{if(!window.firebase)throw new Error("โหลด Firebase ไม่สำเร็จ");if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);db=firebase.database();}
+  catch(e){$("loginError").textContent=e.message;}
+  applyPrefs();
+})();
 </script>
-
 </body>
 </html>
