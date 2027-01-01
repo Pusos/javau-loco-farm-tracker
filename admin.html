@@ -7,7 +7,38 @@
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f6fa;--surface:#fff;--surface2:#f8f9fc;--text:#202331;--muted:#7c8191;--line:#e8eaf0;--accent:#7662c8;--accent-soft:#f0edfb;--green:#21865b;--red:#b64d58;--shadow:0 12px 36px rgba(32,35,49,.06)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'Prompt',sans-serif}body.dark{--bg:#111318;--surface:#191c24;--surface2:#20242e;--text:#f1f2f6;--muted:#a0a5b3;--line:#2c303b;--accent:#aa98ed;--accent-soft:#2a2540;--shadow:0 12px 36px rgba(0,0,0,.18)}button,input,select,textarea{font:inherit}.top{height:68px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:4}.brand{font-weight:700}.brand span{color:var(--accent)}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;font-weight:400}.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);padding:10px 14px;font-size:12px;cursor:pointer}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.danger{background:#fff0f1;color:#b64d58;border-color:#f1cdd1}.btn:disabled{opacity:.55;cursor:wait}.container{max-width:1120px;width:92%;margin:28px auto 60px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:22px;margin-bottom:15px;box-shadow:var(--shadow)}h1,h2,h3,p{margin-top:0}h1{font-size:26px;margin-bottom:5px}h2{font-size:18px;margin-bottom:5px}.muted{color:var(--muted);font-size:12px}.hidden{display:none!important}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:var(--muted)}.field input,.field select,.field textarea,.search{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--text);padding:11px 12px;outline:none;font-size:13px}.field input:focus,.field textarea:focus,.search:focus{border-color:var(--accent)}.field textarea{min-height:70px;resize:vertical}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:17px}.stat{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:14px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:24px;margin-top:4px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.job{border:1px solid var(--line);border-radius:13px;padding:15px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:15px;background:var(--surface2)}.job h3{font-size:14px;margin:0 0 4px}.job p{font-size:11px;color:var(--muted);margin:3px 0}.job-actions{display:flex;gap:6px;flex-shrink:0}.badge{display:inline-block;padding:5px 9px;border-radius:20px;background:var(--accent-soft);color:var(--accent);font-size:10px}.access{font-size:11px;color:var(--green);overflow-wrap:anywhere}.message{font-size:12px;color:var(--green);min-height:18px;margin-top:10px}.access-box{margin-top:14px;padding:14px;border:1px dashed var(--accent);border-radius:12px;background:var(--accent-soft);font-size:12px}.access-box strong{display:block;font-size:18px;letter-spacing:1px;color:var(--accent);margin:4px 0}.log{padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.log:last-child{border:0}.empty{padding:25px;text-align:center;color:var(--muted);font-size:12px}.hidden{display:none!important}@media(max-width:680px){.top{padding:0 4%;height:62px}.brand{font-size:13px}.container{width:93%;margin-top:17px}.panel{padding:16px}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats{grid-template-columns:repeat(2,1fr)}.job{align-items:flex-start;flex-direction:column}.job-actions{width:100%}.job-actions .btn{flex:1}.row.mobile-stack{align-items:flex-start;flex-direction:column}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'Prompt',sans-serif}body.dark{--bg:#111318;--surface:#191c24;--surface2:#20242e;--text:#f1f2f6;--muted:#a0a5b3;--line:#2c303b;--accent:#aa98ed;--accent-soft:#2a2540;--shadow:0 12px 36px rgba(0,0,0,.18)}button,input,select,textarea{font:inherit}.top{height:68px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:4}.brand{font-weight:700}.brand span{color:var(--accent)}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;font-weight:400}.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);padding:10px 14px;font-size:12px;cursor:pointer}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.danger{background:#fff0f1;color:#b64d58;border-color:#f1cdd1}.btn:disabled{opacity:.55;cursor:wait}.container{max-width:1120px;width:92%;margin:28px auto 60px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:22px;margin-bottom:15px;box-shadow:var(--shadow)}h1,h2,h3,p{margin-top:0}h1{font-size:26px;margin-bottom:5px}h2{font-size:18px;margin-bottom:5px}.muted{color:var(--muted);font-size:12px}.hidden{display:none!important}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:var(--muted)}.field input,.field select,.field textarea,.search{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--text);padding:11px 12px;outline:none;font-size:13px}.field input:focus,.field textarea:focus,.search:focus{border-color:var(--accent)}.field textarea{min-height:70px;resize:vertical}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:17px}.stat{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:14px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:24px;margin-top:4px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.job{border:1px solid var(--line);border-radius:13px;padding:15px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:15px;background:var(--surface2)}.job h3{font-size:14px;margin:0 0 4px}.job p{font-size:11px;color:var(--muted);margin:3px 0}.job-actions{display:flex;gap:6px;flex-shrink:0}.badge{display:inline-block;padding:5px 9px;border-radius:20px;background:var(--accent-soft);color:var(--accent);font-size:10px}.access{font-size:11px;color:var(--green);overflow-wrap:anywhere}.message{white-space:pre-line;font-size:12px;color:var(--green);min-height:18px;margin-top:10px}.access-box{margin-top:14px;padding:14px;border:1px dashed var(--accent);border-radius:12px;background:var(--accent-soft);font-size:12px}.access-box strong{display:block;font-size:18px;letter-spacing:1px;color:var(--accent);margin:4px 0}.log{padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.log:last-child{border:0}.empty{padding:25px;text-align:center;color:var(--muted);font-size:12px}.hidden{display:none!important}@media(max-width:680px){.top{padding:0 4%;height:62px}.brand{font-size:13px}.container{width:93%;margin-top:17px}.panel{padding:16px}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats{grid-template-columns:repeat(2,1fr)}.job{align-items:flex-start;flex-direction:column}.job-actions{width:100%}.job-actions .btn{flex:1}.row.mobile-stack{align-items:flex-start;flex-direction:column}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style id="glass">
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap");
+:root,body{color-scheme:light;--bg:#d9dbde;--surface:rgba(255,255,255,.62);--surface2:rgba(255,255,255,.55);--text:#1d2024;--muted:#596069;--line:rgba(60,65,75,.16);--accent:#4d555f;--accent-soft:rgba(70,78,90,.11);--shadow:0 24px 60px rgba(30,34,40,.16),inset 0 1px 0 #fff;--metal:linear-gradient(135deg,#25292e,#6d747d 50%,#2b2f35)}
+body.dark{color-scheme:dark;--bg:#131416;--surface:rgba(48,51,56,.52);--surface2:rgba(255,255,255,.045);--text:#eceef1;--muted:#a3a9b1;--line:rgba(220,226,235,.13);--accent:#cfd5dd;--accent-soft:rgba(207,213,221,.11);--shadow:0 28px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);--metal:linear-gradient(135deg,#8d949d,#fff 48%,#9aa1aa)}
+body{background:var(--bg);isolation:isolate;font-weight:300}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70vmax 50vmax at 15% -5%,rgba(190,198,210,.28),transparent 60%),radial-gradient(60vmax 60vmax at 100% 100%,rgba(120,128,140,.24),transparent 60%),repeating-linear-gradient(115deg,transparent 0 3px,rgba(140,145,155,.035) 3px 4px)}
+.topbar,.top,.login-card,.card,.panel{background-color:var(--surface)!important;border:1px solid var(--line)!important;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.login-card,.card,.panel{border-radius:20px!important;box-shadow:var(--shadow)!important;position:relative;background-image:radial-gradient(340px at var(--x,-400px) var(--y,-400px),rgba(190,200,215,.15),transparent)!important}
+.login-card::before,.card::before,.panel::before{content:"";position:absolute;top:-1px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.7}
+.brand,.brand span,.hero h1{font-family:Cinzel,Prompt,serif}.brand{letter-spacing:2px}
+.hero h1,.hero h1 span,.metric-value,.stat strong{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{letter-spacing:1px}
+h1,h2,h3{font-weight:500}
+.detail,.job,.stat,.note{border-radius:14px!important;transition:transform .2s,border-color .2s}
+.job:hover,.stat:hover{transform:translateY(-2px);border-color:var(--accent)!important}
+button,.btn,.support-btn{min-height:42px;border-radius:11px!important;transition:transform .15s,filter .2s}
+button:hover,.support-btn:hover{filter:brightness(1.1)}button:active{transform:scale(.97)}
+.primary,.btn.primary,.support-btn{background:var(--metal)!important;border:0!important;color:#fff!important;font-weight:500}
+body.dark .primary,body.dark .btn.primary,body.dark .support-btn{color:#17191c!important}
+body.dark .btn.danger{background:rgba(190,80,90,.16);color:#f0a7ae;border-color:rgba(240,167,174,.3)}
+input,select,textarea{border-radius:11px!important}select option{background:#fff;color:#1d2024}body.dark select option{background:#24262a;color:#eceef1}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.track{height:12px!important;border-radius:20px!important;overflow:hidden;background:var(--accent-soft)!important}.fill{height:100%;background:var(--metal)!important;transition:width 1s cubic-bezier(.2,.8,.2,1)!important}
+.toast{background:#25282d!important;color:#fff!important;border:1px solid #6d747d;border-radius:14px!important}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chips .btn[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.confetti{position:fixed;top:-12px;width:8px;height:13px;z-index:99;pointer-events:none;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+body.reduce *{backdrop-filter:none!important}
+@media(max-width:600px){.topbar{height:auto!important;padding:10px 4%!important;flex-wrap:wrap;gap:8px}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}}
 </style>
 </head>
 <body>
@@ -41,7 +72,7 @@
 <div class="field full"><label>หมายเหตุ Admin (ไม่แสดงให้ลูกค้า)</label><textarea id="note" placeholder="บันทึกภายในทีมงาน"></textarea></div>
 </div>
 <div class="actions" style="margin-top:15px"><button class="btn primary" id="saveBtn">＋ บันทึกออเดอร์</button><button class="btn" id="clearBtn">ล้างข้อมูล</button></div>
-<div class="message" id="saveMessage"></div><div class="access-box hidden" id="accessBox">ส่งข้อมูลนี้ให้ลูกค้าเพื่อเข้าสู่ระบบ:<strong id="accessCodeText"></strong><span id="accessUserText"></span><div style="margin-top:10px"><button class="btn" id="copyAccessBtn">คัดลอกข้อมูลเข้าสู่ระบบ</button></div></div>
+<div class="message" id="saveMessage"></div><div class="access-box hidden" id="accessBox">ข้อความสำหรับส่งให้ลูกค้า<div id="accessPreview" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.8;margin-top:10px"></div><span hidden><strong id="accessCodeText"></strong><span id="accessUserText"></span></span><div style="margin-top:10px"><button class="btn" id="copyAccessBtn">คัดลอกข้อความส่งลูกค้า</button></div></div>
 </section>
 <section class="panel">
 <div class="row mobile-stack"><div><h2>จัดการออเดอร์</h2><p class="muted">ค้นหา แก้ไข และออก Tracking Code</p></div><input class="search" id="search" placeholder="ค้นหาออเดอร์..." style="max-width:320px"></div>
@@ -75,6 +106,15 @@ function renderJobs(){renderStats();const q=$("search").value.trim().toLowerCase
 function renderLogs(data){const arr=Object.values(data||{}).sort((a,b)=>String(b.at||"").localeCompare(String(a.at||""))).slice(0,15);$("activityList").innerHTML=arr.length?arr.map(x=>`<div class="log"><strong>${esc(x.action||"อัปเดต")}</strong> · ${esc(x.orderId||"")}<div class="muted">${esc(x.detail||"")} · ${esc(date(x.at))}</div></div>`).join(""):'<div class="empty">ยังไม่มีบันทึก</div>';}
 function safeView(job){return {id:job.id,customer:job.customer,robloxUsername:job.robloxUsername,character:job.character,level:job.level,startLevel:job.startLevel,targetLevel:job.targetLevel,progressPercent:job.progressPercent??null,status:job.status,farm:job.farm,customerNote:job.customerNote,updatedAt:job.updatedAt,timeline:job.timeline||[]};}
 function logEntry(action,job,detail){return {action,orderId:job.id||"",robloxUsername:job.robloxUsername||"",detail,at:new Date().toISOString()};}
+async function diagnose(){
+ const out=[];
+ for(const path of ["farmData/jobs","customerOrders","activityLogs"]){
+  const ref=db.ref(path+"/_permissionTest");
+  try{await ref.set(true);await ref.remove();out.push(path+": ผ่าน");}
+  catch(e){out.push(path+": ไม่ผ่าน");}
+ }
+ return "ผลตรวจสิทธิ์\n"+out.join("\n")+"\nUID: "+(auth.currentUser?.uid||"ยังไม่ได้ล็อกอิน")+"\nDatabase: "+firebaseConfig.databaseURL;
+}
 async function saveJob(){
  const btn=$("saveBtn"),label=editingKey?"บันทึกการแก้ไข":"＋ บันทึกออเดอร์";if(!isAdmin(auth.currentUser)){msg("saveMessage","บัญชีนี้ไม่มีสิทธิ์ Admin");return;}
  const form=getForm();if(!form.id||!form.robloxUsername){msg("saveMessage","กรุณากรอกรหัสออเดอร์และ Roblox Username");return;}
@@ -104,11 +144,14 @@ async function saveJob(){
   updates["activityLogs/"+activityRef.push().key]=logEntry(old?"แก้ไขออเดอร์":"สร้างออเดอร์",job,`${job.status} · Level ${job.level??"—"}`);
   delete job._key;
   await db.ref().update(updates);
-  lastAccessText=`JAVAU LOCO FARM TRACKER\nRoblox Username: ${job.robloxUsername}\nTracking Code: ${code}\nเว็บไซต์: ${location.origin}${location.pathname.replace(/admin\.html$/,"")}`;
+  lastAccessText=["สวัสดีครับ 🙏 ขอบคุณที่ใช้บริการ JAVAU LOCO","ทางร้านมีเว็บติดตามการฟาร์ม เข้าไปเช็กความคืบหน้าได้ตลอดเลยครับ","",
+   "🔗 ลิงก์: "+new URL("./",location.href).href,"👤 ชื่อ: "+job.robloxUsername,"🔑 รหัส: "+code,"",
+   "วิธีใช้: เปิดลิงก์ แล้วกรอกชื่อและรหัสด้านบนได้เลยครับ","(รหัสนี้ใช้เฉพาะออเดอร์ของคุณ กรุณาอย่าส่งต่อให้ผู้อื่นนะครับ)"].join("\n");
+  $("accessPreview").textContent=lastAccessText;
   $("accessCodeText").textContent=code;$("accessUserText").textContent=`Roblox Username: ${job.robloxUsername}`;$("accessBox").classList.remove("hidden");
   msg("saveMessage",old?"บันทึกการแก้ไขสำเร็จ":"สร้างออเดอร์สำเร็จ กรุณาส่งรหัสติดตามให้ลูกค้า");
   clearForm();$("accessCodeText").textContent=code;$("accessUserText").textContent=`Roblox Username: ${job.robloxUsername}`;$("accessBox").classList.remove("hidden");
- }catch(e){msg("saveMessage","บันทึกไม่สำเร็จ: "+e.message);}
+ }catch(e){const text="บันทึกไม่สำเร็จ: "+e.message;msg("saveMessage",text);if(/permission.denied/i.test(e.message))msg("saveMessage",text+"\n"+await diagnose());}
  finally{setBusy(btn,false,label);}
 }
 window.editJob=key=>{const j=jobs.find(x=>x._key===key);if(!j)return;const map={jobId:j.id,customer:j.customer,robloxUsername:j.robloxUsername||j.character,character:j.character,startLevel:j.startLevel,level:j.level,targetLevel:j.targetLevel,progressPercent:j.progressPercent,farm:j.farm,customerNote:j.customerNote,note:j.note};Object.entries(map).forEach(([id,v])=>$(id).value=v??"");$("jobStatus").value=j.status||"กำลังฟาร์ม";editingKey=key;$("formTitle").textContent="แก้ไขออเดอร์";$("saveBtn").textContent="บันทึกการแก้ไข";$("accessBox").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"});};
@@ -116,9 +159,9 @@ window.deleteJob=async key=>{if(!isAdmin(auth.currentUser))return;const j=jobs.f
 $("loginBtn").addEventListener("click",async()=>{const email=$("email").value.trim(),password=$("password").value;if(!email||!password){msg("loginMessage","กรุณากรอกอีเมลและรหัสผ่าน");return;}const b=$("loginBtn");b.disabled=true;try{await auth.signInWithEmailAndPassword(email,password);$("password").value="";}catch(e){msg("loginMessage","เข้าสู่ระบบไม่สำเร็จ: "+e.message);}finally{b.disabled=false;}});
 $("password").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click();});
 $("logoutBtn").addEventListener("click",()=>auth.signOut());$("saveBtn").addEventListener("click",saveJob);$("clearBtn").addEventListener("click",clearForm);$("search").addEventListener("input",renderJobs);
-$("copyAccessBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(lastAccessText);msg("saveMessage","คัดลอกข้อมูลเข้าสู่ระบบแล้ว");}catch(e){msg("saveMessage","คัดลอกไม่ได้ กรุณาคัดลอกรหัสด้วยตนเอง");}});
+$("copyAccessBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(lastAccessText);msg("saveMessage","คัดลอกแล้ว นำไปวางในแชตลูกค้าได้เลย");}catch(e){msg("saveMessage","คัดลอกไม่ได้ กรุณากดค้างที่ข้อความแล้วคัดลอกเอง");}});
 $("themeBtn").addEventListener("click",()=>{const next=document.body.classList.contains("dark")?"light":"dark";document.body.classList.toggle("dark",next==="dark");localStorage.setItem("javau-admin-theme",next);$("themeBtn").textContent=next==="dark"?"☀ Light":"◐ Dark";});
-if(localStorage.getItem("javau-admin-theme")==="dark"){document.body.classList.add("dark");$("themeBtn").textContent="☀ Light";}
+if(localStorage.getItem("javau-admin-theme")!=="light"){document.body.classList.add("dark");$("themeBtn").textContent="☀ Light";}
 try{if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.database();jobsRef=db.ref("farmData/jobs");activityRef=db.ref("activityLogs");}catch(e){msg("loginMessage","Firebase เริ่มต้นไม่สำเร็จ: "+e.message);}
 auth.onAuthStateChanged(user=>{
  if(jobsListener){jobsRef.off("value",jobsListener);jobsListener=null;}if(activityListener){activityRef.off("value",activityListener);activityListener=null;}
@@ -129,6 +172,55 @@ auth.onAuthStateChanged(user=>{
  jobsListener=jobsRef.on("value",snap=>{const data=snap.val()||{};jobs=Object.entries(data).filter(([,v])=>v&&typeof v==="object").map(([k,v])=>({...v,_key:k}));renderJobs();},e=>msg("saveMessage","โหลดออเดอร์ไม่สำเร็จ: "+e.message));
  activityListener=activityRef.limitToLast(30).on("value",snap=>renderLogs(snap.val()),e=>{$("activityList").innerHTML='<div class="empty">ไม่สามารถโหลด Activity Log ได้</div>';});
 });
+})();
+</script>
+<script>
+(()=>{
+const calm=()=>document.body.classList.contains("reduce")||matchMedia("(prefers-reduced-motion:reduce)").matches;
+addEventListener("pointermove",e=>{const c=e.target.closest?.(".card,.panel,.login-card");if(!c||calm())return;const r=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-r.left+"px");c.style.setProperty("--y",e.clientY-r.top+"px");});
+const user=document.getElementById("username"),code=document.getElementById("trackingCode");
+if(user){
+ try{user.value=localStorage.getItem("javau-user")||"";}catch(e){}
+ user.addEventListener("change",()=>{try{localStorage.setItem("javau-user",user.value.trim());}catch(e){}});
+ code.addEventListener("input",()=>{code.value=code.value.toUpperCase().replace(/\s/g,"");});
+ const card=document.getElementById("progressCard");let on=false;
+ new MutationObserver(()=>{const now=card.classList.contains("celebrate");if(now&&!on&&!calm())for(let i=0;i<60;i++){const p=document.createElement("i");p.className="confetti";p.style.cssText=`left:${Math.random()*100}vw;background:hsl(${Math.random()*360},85%,60%);animation-delay:${Math.random()*.7}s`;document.body.append(p);setTimeout(()=>p.remove(),3500);}on=now;}).observe(card,{attributes:true,attributeFilter:["class"]});
+}
+const search=document.getElementById("search");
+if(search){
+ const box=document.createElement("div");box.className="chips";
+ ["ทั้งหมด","กำลังฟาร์ม","กำลังดำเนินการ","พักชั่วคราว","เสร็จสิ้น","มีปัญหา"].forEach((t,i)=>{const b=document.createElement("button");b.type="button";b.className="btn";b.textContent=t;b.setAttribute("aria-pressed",i===0);b.onclick=()=>{search.value=i?t:"";search.dispatchEvent(new Event("input"));box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));};box.append(b);});
+ document.getElementById("jobList").before(box);
+}
+})();
+</script>
+<style>.pick{display:flex;flex-wrap:wrap;gap:8px}.pick .btn[data-s="1"]{background:var(--accent-soft);border-color:var(--accent)!important;color:var(--accent);font-weight:600}.pick .btn[data-s="2"]{background:#1f8a5f!important;color:#fff;font-weight:600}.addrow{display:flex;gap:8px}</style>
+<script>
+(()=>{
+const LIST=["ฟาร์มเลเวล","ฟาร์มเงิน (Beli)","ฟาร์ม Fragments","มาสเตอรี่ผล","มาสเตอรี่ดาบ","มาสเตอรี่ปืน","มาสเตอรี่หมัด","Bounty / Honor","ลง Raid","ปลุกผล","Race V4","ตีบอส / หาไอเทม","Sea Events"];
+const input=document.getElementById("farm"),field=input.parentElement;
+field.classList.add("full");input.type="hidden";
+field.querySelector("label").textContent="งานฟาร์ม (กด 1 ครั้ง = เลือก, 2 ครั้ง = เสร็จแล้ว, 3 ครั้ง = ยกเลิก)";
+const box=document.createElement("div");box.className="pick";
+const row=document.createElement("div");row.className="addrow";
+row.innerHTML='<input placeholder="งานอื่นๆ พิมพ์แล้วกดเพิ่ม"><button type="button" class="btn">เพิ่ม</button>';
+field.append(box,row);
+let state=new Map();
+function draw(){
+ box.replaceChildren(...[...new Set([...LIST,...state.keys()])].map(n=>{const s=state.get(n)||0,b=document.createElement("button");b.type="button";b.className="btn";b.dataset.s=s;b.textContent=(s===2?"✓ ":s===1?"● ":"")+n;b.setAttribute("aria-label",n+["",": เลือกแล้ว",": เสร็จแล้ว"][s]);b.onclick=()=>{const next=(s+1)%3;next?state.set(n,next):state.delete(n);save();draw();};return b;}));
+}
+function save(){
+ input.value=[...state].map(([n,s])=>s===2?n+" ✓":n).join(", ");
+ const target=document.getElementById("targetLevel").value.trim();
+ if(!target)document.getElementById("progressPercent").value=state.size?Math.round([...state.values()].filter(s=>s===2).length/state.size*100):"";
+}
+function load(){state=new Map(input.value.split(",").map(x=>x.trim()).filter(Boolean).map(x=>x.endsWith("✓")?[x.slice(0,-1).trim(),2]:[x,1]));draw();}
+const extra=row.querySelector("input");
+function addCustom(){const n=extra.value.replace(/[,✓]/g," ").trim();if(!n)return;state.set(n,1);extra.value="";save();draw();}
+row.querySelector("button").onclick=addCustom;
+extra.addEventListener("keydown",e=>{if(e.key==="Enter")addCustom();});
+new MutationObserver(load).observe(document.getElementById("formTitle"),{childList:true});
+load();
 })();
 </script>
 </body>
