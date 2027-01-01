@@ -73,8 +73,8 @@ function getForm(){const num=id=>$(id).value.trim()===""?null:Number($(id).value
 function renderStats(){$("totalCount").textContent=jobs.length;$("activeCount").textContent=jobs.filter(j=>["กำลังฟาร์ม","กำลังดำเนินการ"].includes(j.status)).length;$("doneCount").textContent=jobs.filter(j=>j.status==="เสร็จสิ้น").length;$("issueCount").textContent=jobs.filter(j=>["มีปัญหา","พักชั่วคราว"].includes(j.status)).length;}
 function renderJobs(){renderStats();const q=$("search").value.trim().toLowerCase();const list=jobs.filter(j=>[j.id,j.customer,j.robloxUsername,j.character,j.status].join(" ").toLowerCase().includes(q));$("jobList").innerHTML=list.length?list.map(j=>`<article class="job"><div style="min-width:0"><h3>${esc(j.robloxUsername||j.character||"ไม่ระบุชื่อ")} · ${esc(j.id||"")}</h3><p>${esc(j.status||"ไม่ระบุสถานะ")} · Level ${esc(j.level??"—")} / ${esc(j.targetLevel??"—")}</p><p>ลูกค้า: ${esc(j.customer||"—")} · อัปเดต: ${esc(date(j.updatedAt))}</p><p class="access">Tracking Code: ${esc(j.customerAccessCode||"ยังไม่มี — แก้ไขแล้วบันทึกเพื่อออกใหม่")}</p></div><div class="job-actions"><button class="btn" onclick="editJob('${esc(j._key)}')">แก้ไข</button><button class="btn danger" onclick="deleteJob('${esc(j._key)}')">ลบ</button></div></article>`).join(""):'<div class="empty">ไม่พบออเดอร์</div>';}
 function renderLogs(data){const arr=Object.values(data||{}).sort((a,b)=>String(b.at||"").localeCompare(String(a.at||""))).slice(0,15);$("activityList").innerHTML=arr.length?arr.map(x=>`<div class="log"><strong>${esc(x.action||"อัปเดต")}</strong> · ${esc(x.orderId||"")}<div class="muted">${esc(x.detail||"")} · ${esc(date(x.at))}</div></div>`).join(""):'<div class="empty">ยังไม่มีบันทึก</div>';}
-async function writeMirror(job,oldKey){const key=await hashKey(job.robloxUsername,job.customerAccessCode);job.customerAccessKey=key;const safe={id:job.id,customer:job.customer,robloxUsername:job.robloxUsername,character:job.character,level:job.level,startLevel:job.startLevel,targetLevel:job.targetLevel,progressPercent:job.progressPercent,status:job.status,farm:job.farm,customerNote:job.customerNote,updatedAt:job.updatedAt,timeline:job.timeline||[]};if(oldKey&&oldKey!==key)await db.ref("customerOrders/"+oldKey).remove();await db.ref("customerOrders/"+key).set(safe);}
-async function writeLog(action,job,detail){await activityRef.push({action,orderId:job.id||"",robloxUsername:job.robloxUsername||"",detail,at:new Date().toISOString()});}
+function safeView(job){return {id:job.id,customer:job.customer,robloxUsername:job.robloxUsername,character:job.character,level:job.level,startLevel:job.startLevel,targetLevel:job.targetLevel,progressPercent:job.progressPercent??null,status:job.status,farm:job.farm,customerNote:job.customerNote,updatedAt:job.updatedAt,timeline:job.timeline||[]};}
+function logEntry(action,job,detail){return {action,orderId:job.id||"",robloxUsername:job.robloxUsername||"",detail,at:new Date().toISOString()};}
 async function saveJob(){
  const btn=$("saveBtn"),label=editingKey?"บันทึกการแก้ไข":"＋ บันทึกออเดอร์";if(!isAdmin(auth.currentUser)){msg("saveMessage","บัญชีนี้ไม่มีสิทธิ์ Admin");return;}
  const form=getForm();if(!form.id||!form.robloxUsername){msg("saveMessage","กรุณากรอกรหัสออเดอร์และ Roblox Username");return;}
@@ -96,9 +96,14 @@ async function saveJob(){
   }
   job.timeline=timeline.slice(-30);
   const key=await hashKey(job.robloxUsername,code);job.customerAccessKey=key;
-  if(editingKey)await jobsRef.child(editingKey).set(job);else await jobsRef.push(job);
-  await writeMirror(job,old?.customerAccessKey);
-  await writeLog(old?"แก้ไขออเดอร์":"สร้างออเดอร์",job,`${job.status} · Level ${job.level??"—"}`);
+  const jobKey=editingKey||jobsRef.push().key;
+  const updates={};
+  updates["farmData/jobs/"+jobKey]=job;
+  updates["customerOrders/"+key]=safeView(job);
+  if(old?.customerAccessKey&&old.customerAccessKey!==key)updates["customerOrders/"+old.customerAccessKey]=null;
+  updates["activityLogs/"+activityRef.push().key]=logEntry(old?"แก้ไขออเดอร์":"สร้างออเดอร์",job,`${job.status} · Level ${job.level??"—"}`);
+  delete job._key;
+  await db.ref().update(updates);
   lastAccessText=`JAVAU LOCO FARM TRACKER\nRoblox Username: ${job.robloxUsername}\nTracking Code: ${code}\nเว็บไซต์: ${location.origin}${location.pathname.replace(/admin\.html$/,"")}`;
   $("accessCodeText").textContent=code;$("accessUserText").textContent=`Roblox Username: ${job.robloxUsername}`;$("accessBox").classList.remove("hidden");
   msg("saveMessage",old?"บันทึกการแก้ไขสำเร็จ":"สร้างออเดอร์สำเร็จ กรุณาส่งรหัสติดตามให้ลูกค้า");
@@ -107,7 +112,7 @@ async function saveJob(){
  finally{setBusy(btn,false,label);}
 }
 window.editJob=key=>{const j=jobs.find(x=>x._key===key);if(!j)return;const map={jobId:j.id,customer:j.customer,robloxUsername:j.robloxUsername||j.character,character:j.character,startLevel:j.startLevel,level:j.level,targetLevel:j.targetLevel,progressPercent:j.progressPercent,farm:j.farm,customerNote:j.customerNote,note:j.note};Object.entries(map).forEach(([id,v])=>$(id).value=v??"");$("jobStatus").value=j.status||"กำลังฟาร์ม";editingKey=key;$("formTitle").textContent="แก้ไขออเดอร์";$("saveBtn").textContent="บันทึกการแก้ไข";$("accessBox").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"});};
-window.deleteJob=async key=>{if(!isAdmin(auth.currentUser))return;const j=jobs.find(x=>x._key===key);if(!j||!confirm(`ยืนยันลบออเดอร์ ${j.id}?`))return;try{await jobsRef.child(key).remove();if(j.customerAccessKey)await db.ref("customerOrders/"+j.customerAccessKey).remove();await writeLog("ลบออเดอร์",j,"ลบรายการออกจากระบบ");msg("saveMessage","ลบออเดอร์แล้ว");if(editingKey===key)clearForm();}catch(e){msg("saveMessage","ลบไม่สำเร็จ: "+e.message);}};
+window.deleteJob=async key=>{if(!isAdmin(auth.currentUser))return;const j=jobs.find(x=>x._key===key);if(!j||!confirm(`ยืนยันลบออเดอร์ ${j.id}?`))return;try{const updates={["farmData/jobs/"+key]:null,["activityLogs/"+activityRef.push().key]:logEntry("ลบออเดอร์",j,"ลบรายการออกจากระบบ")};if(j.customerAccessKey)updates["customerOrders/"+j.customerAccessKey]=null;await db.ref().update(updates);msg("saveMessage","ลบออเดอร์แล้ว");if(editingKey===key)clearForm();}catch(e){msg("saveMessage","ลบไม่สำเร็จ: "+e.message);}};
 $("loginBtn").addEventListener("click",async()=>{const email=$("email").value.trim(),password=$("password").value;if(!email||!password){msg("loginMessage","กรุณากรอกอีเมลและรหัสผ่าน");return;}const b=$("loginBtn");b.disabled=true;try{await auth.signInWithEmailAndPassword(email,password);$("password").value="";}catch(e){msg("loginMessage","เข้าสู่ระบบไม่สำเร็จ: "+e.message);}finally{b.disabled=false;}});
 $("password").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click();});
 $("logoutBtn").addEventListener("click",()=>auth.signOut());$("saveBtn").addEventListener("click",saveJob);$("clearBtn").addEventListener("click",clearForm);$("search").addEventListener("input",renderJobs);
